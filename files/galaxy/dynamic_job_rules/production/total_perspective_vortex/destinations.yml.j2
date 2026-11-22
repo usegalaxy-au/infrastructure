@@ -5,8 +5,6 @@ destinations:
     context:
       destination_total_cores: null
       destination_total_mem: null
-    # params: # commented out 3/4/23 to check whether this helps with load on nfs
-    #   tmp_dir: True  # TODO: check that this works
     scheduling:
       accept:
         - docker # to satisfy tools in shared db that have require: docker
@@ -18,13 +16,26 @@ destinations:
         metadata_strategy: extended
     rules:
       - id: slurm_destination_singularity_rule
-        if: entity.params.get('singularity_enabled')
+        if: (resolver == 'singularity') or (resolve_dependencies_up_to_version is not None and helpers.tool_version_gt(tool, resolve_dependencies_up_to_version))
         params:
+            singularity_enabled: true
             singularity_volumes: '{ slurm_singularity_volumes }'
             singularity_default_container_id: "{{ singularity_default_container_id }}"
-      - id: slurm_destination_docker_rule
-        if: entity.params.get('docker_enabled')
+      - id: slurm_destination_conda_singularity_rule
+        if: (resolver == 'conda_singularity') or (resolve_dependencies_up_to_version is not None and helpers.tool_version_lte(tool, resolve_dependencies_up_to_version))
         params:
+            singularity_enabled: true
+            singularity_volumes: '{ slurm_conda_singularity_volumes }'
+            singularity_default_container_id: "{{ singularity_default_container_id }}"
+            container_override:
+            - type: singularity
+              shell: /bin/bash
+              resolve_dependencies: true
+              identifier: '{ conda_singularity_base_id }'
+      - id: slurm_destination_docker_rule
+        if: resolver == 'docker'
+        params:
+            docker_enabled: true
             docker_volumes: '{ slurm_docker_volumes }'
             docker_memory: '{mem}G'  # TODO: here and in _pulsar_destination, int or round to stop this from ever being 3.79999999999996
             docker_sudo: false
@@ -42,8 +53,9 @@ destinations:
       persistence_directory: /mnt/pulsar/files/persisted_data
     rules:
       - id: pulsar_destination_singularity_rule
-        if: entity.params.get('singularity_enabled')
+        if: (resolver == 'singularity') or (resolve_dependencies_up_to_version is not None and helpers.tool_version_gt(tool, resolve_dependencies_up_to_version))
         params:
+            singularity_enabled: true
             singularity_volumes: '{ pulsar_singularity_volumes }'
             container_resolvers: 
                 - type: explicit_singularity
@@ -56,10 +68,28 @@ destinations:
         env:
           SINGULARITY_CACHEDIR: /mnt/pulsar/deps/singularity
           SINGULARITY_TMPDIR: /mnt/pulsar/deps/singularity/tmp
-
-      - id: pulsar_destination_docker_rule
-        if: entity.params.get('docker_enabled')
+      - id: pulsar_destination_conda_singularity_rule
+        if: (resolver == 'conda_singularity') or (resolve_dependencies_up_to_version is not None and helpers.tool_version_lte(tool, resolve_dependencies_up_to_version))
         params:
+            singularity_enabled: true
+            singularity_volumes: '{ pulsar_conda_singularity_volumes }'
+            container_resolvers: 
+                - type: explicit_singularity
+                - type: cached_mulled_singularity
+                  cache_directory: /cvmfs/singularity.galaxyproject.org/all
+                  cache_directory_cacher_type: dir_mtime
+                - type: mulled_singularity
+            singularity_default_container_id: '{ singularity_default_container_id }'
+            dependency_resolution: none
+            container_override:
+            - type: singularity
+              shell: /bin/bash
+              resolve_dependencies: true
+              identifier: '{ conda_singularity_base_id }'
+      - id: pulsar_destination_docker_rule
+        if: resolver == 'docker'
+        params:
+            docker_enabled: true
             docker_volumes: '{ pulsar_docker_volumes }'
             docker_set_user: '1000'
             docker_memory: '{mem}G'

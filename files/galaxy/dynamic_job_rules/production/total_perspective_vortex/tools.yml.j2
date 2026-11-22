@@ -17,39 +17,38 @@ tools:
     cores: 16
     mem: 62
   toolshed.g2.bx.psu.edu/repos/.*:
-    params:
-      singularity_enabled: true
+    context:
+      resolver: singularity
   toolshed.g2.bx.psu.edu/repos/artbio/cap3/cap3/.*:
+    context:
+      resolver: conda_singularity
     mem: 24
-    params:
-      singularity_enabled: false
   toolshed.g2.bx.psu.edu/repos/artbio/concatenate_multiple_datasets/cat_multi_datasets/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/artbio/mircounts/mircounts/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/artbio/repenrich/edger-repenrich/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/artbio/repenrich/repenrich/.*:
     context:
       max_concurrent_job_count_for_tool_user: 2
+      resolver: conda_singularity
     cores: 8
     mem: 30.7
-    params:
-      singularity_enabled: false
     scheduling:
       prefer:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/artbio/sambamba/sambamba_sample_or_filter/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/bebatut/cdhit/cd_hit_est/.*:
+    context:
+      resolver: conda_singularity
     cores: 4
     mem: 15.3
-    params:
-      singularity_enabled: false
     scheduling:
       accept:
       - pulsar
@@ -60,11 +59,11 @@ tools:
       mem: 3.8
   toolshed.g2.bx.psu.edu/repos/bebatut/cdhit/cd_hit_protein/.*:
     inherits: toolshed.g2.bx.psu.edu/repos/bebatut/cdhit/cd_hit_est/.*
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/bebatut/combine_metaphlan2_humann2/combine_metaphlan2_humann2/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/bgruening/agat/agat/.*:
     rules:
     - id: agat_large_input
@@ -90,19 +89,18 @@ tools:
       cores: 2
       mem: 7.6
   toolshed.g2.bx.psu.edu/repos/bgruening/augustus_training/augustus_training/.*:
+    context:
+      resolver: conda_singularity
     mem: min(2 + input_size * 4, 24)
-    params:
-      singularity_enabled: false  # TODO: Test with singularity. Built-in tool tests fail by design, testing is difficult.
   toolshed.g2.bx.psu.edu/repos/bgruening/bioimage_inference/bioimage_inference/.*:
     context:
       test_cores: 2  # not multithreaded but there is no override for test_mem
     mem: 12
   toolshed.g2.bx.psu.edu/repos/bgruening/bionano_scaffold/bionano_scaffold/.*:
+    context:
+      resolver: docker
     cores: 16
     mem: 62
-    params:
-      docker_enabled: true
-      singularity_enabled: false
   toolshed.g2.bx.psu.edu/repos/bgruening/bismark/bismark_.*:
     params:
       tmp_dir: true
@@ -120,7 +118,7 @@ tools:
   toolshed.g2.bx.psu.edu/repos/bgruening/canu/canu/.*:
     context:
       max_concurrent_job_count_for_tool_user: 2
-      minimum_singularity_version: 2.2+galaxy0
+      resolve_dependencies_up_to_version: 2.1.1+galaxy0
     cores: 60
     mem: 961
     scheduling:
@@ -128,8 +126,8 @@ tools:
       - pulsar
       - pulsar-training-large
   toolshed.g2.bx.psu.edu/repos/bgruening/chembl/chembl/.*:
-    params:
-      singularity_enabled: false  # cannot make API calls when container is activated, no /etc/resolv.conf in container
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/bgruening/chemfp/ctb_chemfp_butina_clustering/.*:
     cores: 1
     mem: 3.8
@@ -146,6 +144,9 @@ tools:
     params:
       singularity_container_id_override: 
         /cvmfs/singularity.galaxyproject.org/all/openbabel:2.3.2--py27_2                                   # TODO - does this work? Does separate online_data repo tool work?
+  toolshed.g2.bx.psu.edu/repos/bgruening/deeptools.*:
+    params:
+      tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/bgruening/deeptools_bam_compare/deeptools_bam_compare/.*:
     context:
       max_concurrent_job_count_for_tool_user: 5
@@ -155,9 +156,6 @@ tools:
       accept:
       - pulsar
       - pulsar-quick
-  toolshed.g2.bx.psu.edu/repos/bgruening/deeptools.*:
-    params:
-      tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/bgruening/deeptools_bam_coverage/deeptools_bam_coverage/.*:
     context:
       max_concurrent_job_count_for_tool_user: 5
@@ -185,7 +183,7 @@ tools:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/bgruening/diffbind/diffbind/.*:
     context:
-      minimum_singularity_version: 3.12.0+galaxy0
+      resolve_dependencies_up_to_version: 2.10.0+galaxy1
     mem: 48
     rules:
     - id: diffbind_medium_input_rule
@@ -228,8 +226,8 @@ tools:
       cores: 16
       mem: 150
   toolshed.g2.bx.psu.edu/repos/bgruening/get_pdb/get_pdb/.*:
-    params:
-      singularity_enabled: false  # cannot download data when running with container
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/bgruening/gfastats/gfastats/.*:
     cores: 8
     mem: 31.2
@@ -320,19 +318,19 @@ tools:
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/bgruening/keras_.*:
     context:
-      minimum_singularity_version: 1.0.11.0  # older versions have not been tested
+      resolve_dependencies_up_to_version: 1.0.10.0
   toolshed.g2.bx.psu.edu/repos/bgruening/mitohifi/mitohifi/.*:
     cores: 8
     mem: 32 # TODO: this is 8/16 in shared db. If no further problems update this in shared db
   toolshed.g2.bx.psu.edu/repos/bgruening/ml_visualization_ex/ml_visualization_ex/.*:
     context:
-      minimum_singularity_version: 1.0.11.0  # older versions have not been tested
+      resolve_dependencies_up_to_version: 1.0.10.0
   toolshed.g2.bx.psu.edu/repos/bgruening/model_prediction/model_prediction/.*:
     context:
-      minimum_singularity_version: 1.0.11.0  # older versions have not been tested
+      resolve_dependencies_up_to_version: 1.0.10.0
   toolshed.g2.bx.psu.edu/repos/bgruening/nanopolish_.*:
     context:
-      minimum_singularity_version: 0.13.2+galaxy1  # older versions fail tests seemingly due to tar version
+      resolve_dependencies_up_to_version: 0.13.2+galaxy0
     cores: 3
     mem: 11.5
   toolshed.g2.bx.psu.edu/repos/bgruening/nanopolish_variants/nanopolish_variants/.*:
@@ -342,7 +340,7 @@ tools:
     mem: 10
   toolshed.g2.bx.psu.edu/repos/bgruening/pileometh/pileometh/.*:
     context:
-      minimum_singularity_version: 0.5.2+galaxy0    # older version fails tests
+      resolve_dependencies_up_to_version: 0.3.0.1
   toolshed.g2.bx.psu.edu/repos/bgruening/racon/racon/.*:
     cores: 60
     mem: 961
@@ -387,10 +385,10 @@ tools:
       cores: 1
       mem: 3.8
   toolshed.g2.bx.psu.edu/repos/bgruening/salmon/salmon/.*:  # TODO: memory requirements could be a linear function of input_size in shared db
-    cores: 8
-    mem: 120  # increase from shared-db's 70 (14/08/26)
     context:
       max_concurrent_job_count_for_tool_user: 5
+    cores: 8
+    mem: 120  # increase from shared-db's 70 (14/08/26)
     scheduling:
       accept:
       - pulsar
@@ -406,8 +404,8 @@ tools:
     params:
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_cat/0.1.0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_replace_in_line/.*:
     mem: 12
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_sort_header_tool/.*:
@@ -415,8 +413,8 @@ tools:
     params:
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_sort_rows/1.1.0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_sorted_uniq/.*:
     cores: 1
     mem: 3.8
@@ -433,8 +431,8 @@ tools:
       cores: 3
       mem: 11.5
   toolshed.g2.bx.psu.edu/repos/bgruening/uniprot_rest_interface/uniprot/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/bgruening/wordcloud/wordcloud/.*:
     mem: 10
   toolshed.g2.bx.psu.edu/repos/chemteam/bio3d_pca/bio3d_pca/.*:
@@ -460,7 +458,7 @@ tools:
     mem: 31
   toolshed.g2.bx.psu.edu/repos/chemteam/gmx_merge_topology_files/gmx_merge_topology_files/.*:
     context:
-      minimum_singularity_version: 3.4.3+galaxy0
+      resolve_dependencies_up_to_version: 3.2.0+galaxy0
   toolshed.g2.bx.psu.edu/repos/chemteam/gmx_sim/gmx_sim/.*:
     cores: 8
     mem: 30.7
@@ -478,17 +476,11 @@ tools:
     mem: 12
   toolshed.g2.bx.psu.edu/repos/chemteam/vmd_hbonds/vmd_hbonds/.*:
     context:
-      slurm_singularity_volumes: "{{ slurm_singularity_volumes }},/mnt/tools/tool_dependencies/_conda:rw"
+      resolver: conda_singularity
     mem: 10
-    params:
-      container_override:
-      - type: singularity
-        shell: /bin/bash
-        resolve_dependencies: true
-        identifier: /cvmfs/singularity.galaxyproject.org/all/galaxy-job-execution:26.1.1--pyhdfd78af_0
   toolshed.g2.bx.psu.edu/repos/clifinder/clifinder/CLIFinder/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/crs4/prokka/prokka/.*:
     cores: 8
     mem: 30.7
@@ -519,11 +511,11 @@ tools:
       accept:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/davidecangelosi/pipe_t/pipe-t/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/bam_to_sam/bam_to_sam/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/bamtools_filter/bamFilter/.*:
     mem: 7.6
   toolshed.g2.bx.psu.edu/repos/devteam/bowtie2/bowtie2/.*:
@@ -586,8 +578,8 @@ tools:
       cores: 8
       mem: 30.7
   toolshed.g2.bx.psu.edu/repos/devteam/categorize_elements_satisfying_criteria/categorize_elements_satisfying_criteria/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/clustalw/clustalw/.*:
     context:
       max_concurrent_job_count_for_tool_user: 2
@@ -600,25 +592,25 @@ tools:
       fail: Too much data, please don't use the clustalw for this.
   toolshed.g2.bx.psu.edu/repos/devteam/column_maker/Add_a_column1/.*:
     context:
-      minimum_singularity_version: '1.5'
+      resolve_dependencies_up_to_version: '1.4'
   toolshed.g2.bx.psu.edu/repos/devteam/compute_motif_frequencies_for_all_motifs/compute_motif_frequencies_for_all_motifs/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/compute_motifs_frequency/compute_motifs_frequency/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/concat/gops_concat_1/1.0.1:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/condense_characters/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/count_gff_features/count_gff_features/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/coverage/gops_coverage_1/1.0.0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/cuffdiff/cuffdiff/.*:
     params:
       dependency_resolution: none
@@ -646,8 +638,8 @@ tools:
       cores: 3
       mem: 11.5
   toolshed.g2.bx.psu.edu/repos/devteam/cufflinks/cufflinks/2.2.1.2:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/cuffmerge/cuffmerge/.*:
     cores: 3
     mem: 11.5
@@ -663,28 +655,28 @@ tools:
       accept:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/devteam/draw_stacked_barplots/draw_stacked_barplots/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/dwt_cor_ava_perclass/compute_p-values_correlation_coefficients_feature_occurrences_between_two_datasets_using_discrete_wavelet_transfom/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/dwt_cor_avb_all/compute_p-values_correlation_coefficients_featureA_featureB_occurrences_between_two_datasets_using_discrete_wavelet_transfom/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/dwt_ivc_all/compute_p-values_second_moments_feature_occurrences_between_two_datasets_using_discrete_wavelet_transfom/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/dwt_var_perclass/compute_p-values_max_variances_feature_occurrences_in_one_dataset_using_discrete_wavelet_transfom/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/dwt_var_perfeature/dwt_var1/.*:
     context:
-      minimum_singularity_version: 1.0.1
+      resolve_dependencies_up_to_version: 1.0.0
   toolshed.g2.bx.psu.edu/repos/devteam/emboss_5/EMBOSS.*:
     mem: 10
   toolshed.g2.bx.psu.edu/repos/devteam/fasta_clipping_histogram/cshl_fasta_clipping_histogram/.*:
     context:
-      minimum_singularity_version: 1.0.1+galaxy2
+      resolve_dependencies_up_to_version: 1.0.1
   toolshed.g2.bx.psu.edu/repos/devteam/fasta_formatter/cshl_fasta_formatter/.*:
     cores: 1
     mem: 11.5
@@ -736,11 +728,11 @@ tools:
       cores: 1
       mem: 3.8
   toolshed.g2.bx.psu.edu/repos/devteam/fastq_to_fasta/cshl_fastq_to_fasta/1.0.0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/.*:
     context:
-      minimum_singularity_version: 0.72+galaxy1
+      resolve_dependencies_up_to_version: '0.72'
     cores: 4
     # mem: cores * 0.5
     mem: 2
@@ -771,16 +763,16 @@ tools:
       if: input_size >= 50
       fail: Too much data, please don't use the FreeBayes for this
   toolshed.g2.bx.psu.edu/repos/devteam/generate_pc_lda_matrix/generate_matrix_for_pca_and_lda1/1.0.0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/gffread/gffread/.*:
+    context:
+      resolver: docker
     cores: 9
     mem: 65 # was 34.5 - increased to match pulsar-qld-high-mem2 requirements (62.51)
     params:
-      docker_enabled: true
       docker_run_extra_arguments: --pids-limit 10000 --ulimit fsize=1000000000 
         --env TERM=vt100
-      singularity_enabled: false
     scheduling:
       prefer:
       - gffread_destination
@@ -789,8 +781,8 @@ tools:
       - pulsar-high-mem2
       - pulsar-quick
   toolshed.g2.bx.psu.edu/repos/devteam/histogram/histogram_rpy/1.0.[34]:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/join/gops_join_1/.*:
     cores: 5
     mem: 19.1
@@ -867,7 +859,7 @@ tools:
         - pulsar
   toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_makeblastdb/.*:
     context:
-      minimum_singularity_version: 2.14.1+galaxy0
+      resolve_dependencies_up_to_version: 2.10.1+galaxy2
     cores: 16
     mem: 62
     rules:
@@ -908,7 +900,7 @@ tools:
         - pulsar
   toolshed.g2.bx.psu.edu/repos/devteam/picard/.*:
     context:
-      minimum_singularity_version: 2.18.2
+      resolve_dependencies_up_to_version: 2.7.1.1
     cores: 8
     mem: 30.7
     params:
@@ -923,20 +915,20 @@ tools:
       cores: 3
       mem: 11.5
   toolshed.g2.bx.psu.edu/repos/devteam/pileup_interval/pileup_interval/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/poisson2test/poisson2test/1.0.0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/sam_bitwise_flag_filter/sam_bw_filter/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/sam_bitwise_flag_filter/sam_bw_filter/1.0.0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/sam_pileup/sam_pileup/1.1.3:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/sam_to_bam/sam_to_bam/.*:
     params:
       tmp_dir: true
@@ -975,17 +967,17 @@ tools:
     cores: 2
     mem: 7.6
   toolshed.g2.bx.psu.edu/repos/devteam/snpfreq/hgv_snpFreq/1.0.1:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/subtract/gops_subtract_1/1.0.0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/subtract_query/subtract_query1/0.1:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/t_test_two_samples/t_test_two_samples/1.0.1:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/tophat2/tophat2/.*:
     cores: 8
     mem: 30.7
@@ -998,35 +990,35 @@ tools:
       cores: 1
       mem: 3.8
   toolshed.g2.bx.psu.edu/repos/devteam/tophat_fusion_post/tophat_fusion_post/0.1:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/vcfsort/vcfsort/.*:
     params:
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/devteam/vcfsort/vcfsort/1.0.0_rc[13]\+galaxy0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/dnbenso/masurca_simple/masurca_simple/.*:
+    context:
+      resolver: conda_singularity
     cores: 8
     mem: 120
-    params:
-      singularity_enabled: false
     scheduling:
       prefer:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/earlhaminst/gblocks/gblocks/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/earlhaminst/lotus2/lotus2/.*:
+    context:
+      resolver: conda_singularity
     cores: 16
     mem: 62
     rules:
     - id: lotus2_small_input_rule
-      if: input_size < 5 
+      if: input_size < 5
       cores: 8
       mem: 31.2
-    params:
-      singularity_enabled: false
   toolshed.g2.bx.psu.edu/repos/ebi-gxa/anndata_ops/anndata_ops/.*:
     mem: 2 + input_size * 7
     scheduling:
@@ -1037,8 +1029,8 @@ tools:
       if: input_size > 30
       fail: Too much data. Total input data must be less than 30GB.
   toolshed.g2.bx.psu.edu/repos/ebi-gxa/retrieve_scxa/retrieve_scxa/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/ebi-gxa/scanpy.*:
     mem: 4 + input_size * 10
     scheduling:
@@ -1071,8 +1063,8 @@ tools:
       test_cores: 2  # this is single-threaded but test_cores controls test mem
     mem: 12
   toolshed.g2.bx.psu.edu/repos/ethevenot/univariate/Univariate/2.2.4:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/alphafold2/alphafold/.*:
     context:
       alphafold_aa_length_max: 3000
@@ -1081,16 +1073,15 @@ tools:
       max_concurrent_job_count_for_tool_user: 2
       pulsar_docker_volumes: 
         $job_directory:rw,$tool_directory:ro,/tmp:rw,/data/alphafold:/data:ro
+      resolver: docker
     gpus: 1
     cores: 16
     mem: 130
     params:
-      docker_enabled: true
       docker_run_extra_arguments: --gpus all --env ALPHAFOLD_AA_LENGTH_MIN=5 
         --env ALPHAFOLD_AA_LENGTH_MAX={alphafold_aa_length_max} --env 
         ALPHAFOLD_MAX_SEQUENCES={alphafold_max_input_sequences} --env 
         ALPHAFOLD_DB={alphafold_db}
-      singularity_enabled: false
       tmp_dir: true
     scheduling:
       require:
@@ -1159,8 +1150,8 @@ tools:
       - training-exempt
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/dorado_error_correct/dorado_error_correct/.*:
     inherits: toolshed.g2.bx.psu.edu/repos/galaxy-australia/dorado/dorado/.*
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/dorado_pod5_convert/dorado_pod5_convert/.*:
     cores: 8
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/fgenesh_*:
@@ -1201,17 +1192,17 @@ tools:
     cores: 4
     mem: 15.3
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/kmc/kmc/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/kmc/kmc_filter/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/kmc/kmc_simple/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/kmc/kmc_transform/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/metawrapmg_binning/metawrapmg_bin_refinement/*:
     context:
       test_cores: 2
@@ -1230,7 +1221,7 @@ tools:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/panaroo/panaroo/.*:
     context:
-      minimum_singularity_version: 1.5.2+galaxy0
+      resolve_dependencies_up_to_version: 1.5.0+galaxy0
     cores: 8
     mem: 31.2
     rules:
@@ -1240,11 +1231,11 @@ tools:
         accept:
         - pulsar
   toolshed.g2.bx.psu.edu/repos/galaxy-australia/phastest/phastest/.*:
+    context:
+      resolver: docker
     params:
-      docker_enabled: true
       docker_run_extra_arguments: -e 
         PHASTEST_DB_PATH=/mnt/custom-indices/phastest
-      singularity_enabled: false
     scheduling:
       require:
       - phastest
@@ -1287,16 +1278,15 @@ tools:
       accept:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/galaxyp/custom_pro_db/custom_pro_db/.*:
+    context:
+      resolver: conda_singularity
     mem: 20
-    params:
-      singularity_enabled: false
   toolshed.g2.bx.psu.edu/repos/galaxyp/dbbuilder/dbbuilder/.*:
-    params:
-      singularity_enabled: false  # tests for version 0.3.4 fail with singularity enabled
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/galaxyp/diann/diann/.*:
-    params:
-      docker_enabled: true
-      singularity_enabled: false
+    context:
+      resolver: docker
     rules:
     - id: diann_group_access_rule
       if: |
@@ -1350,7 +1340,7 @@ tools:
   toolshed.g2.bx.psu.edu/repos/galaxyp/maxquant/maxquant/.*:
     context:
       max_concurrent_job_count_for_tool_user: 2
-      minimum_singularity_version: 2.0.3.0+galaxy0
+      resolve_dependencies_up_to_version: 1.6.17.0+galaxy7
     cores: 16
     mem: 65
     scheduling:
@@ -1372,11 +1362,10 @@ tools:
   toolshed.g2.bx.psu.edu/repos/galaxyp/msconvert/msconvert/.*:
     context:
       partition: msconvert
+      resolver: docker
     cores: 1
     mem: 3.8
     params:
-      docker_enabled: true
-      singularity_enabled: false
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/galaxyp/openms_openswathworkflow/OpenSwathWorkflow/.*:
     mem: 62
@@ -1406,17 +1395,20 @@ tools:
       - pulsar
     rules:
     - id: braker3_v3_0_6_container_rule
-      if: helpers.tool_version_gte(tool, '3.0.6') and helpers.tool_version_lt(tool, '3.0.7')
+      if: helpers.tool_version_gte(tool, '3.0.6') and 
+        helpers.tool_version_lt(tool, '3.0.7')
       params:
-        singularity_container_id_override: docker://teambraker/braker3:v1.0.6  
+        singularity_container_id_override: docker://teambraker/braker3:v1.0.6
     - id: braker3_v3_0_7_container_rule
-      if: helpers.tool_version_gte(tool, '3.0.7') and helpers.tool_version_lt(tool, '3.0.8')
+      if: helpers.tool_version_gte(tool, '3.0.7') and 
+        helpers.tool_version_lt(tool, '3.0.8')
       params:
         singularity_container_id_override: docker://teambraker/braker3:v3.0.7.1
     - id: braker3_v3_0_8_container_rule
-      if: helpers.tool_version_gte(tool, '3.0.8') and helpers.tool_version_lt(tool, '3.0.9')
+      if: helpers.tool_version_gte(tool, '3.0.8') and 
+        helpers.tool_version_lt(tool, '3.0.9')
       params:
-         singularity_container_id_override: docker://teambraker/braker3:v3.0.7.4 
+        singularity_container_id_override: docker://teambraker/braker3:v3.0.7.4
   toolshed.g2.bx.psu.edu/repos/genouest/helixer/helixer/*:
     cores: 8
     mem: 69
@@ -1431,8 +1423,8 @@ tools:
       - pulsar
       - training-exempt
   toolshed.g2.bx.psu.edu/repos/idot/prop_venn/prop_venn/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iracooke/protk_proteogenomics/.*:
     cores: 1
     mem: 3.8
@@ -1450,7 +1442,7 @@ tools:
       singularity_run_extra_arguments: --writable-tmpfs
   toolshed.g2.bx.psu.edu/repos/iuc/abricate/abricate/.*:  # these jobs can run on pulsar but are not scheduled to pulsar because they are typically very small
     context:
-      minimum_singularity_version: '0.8'
+      resolve_dependencies_up_to_version: '0.7'
     cores: 8
     mem: 30.7
     rules:
@@ -1464,7 +1456,7 @@ tools:
       mem: 15.3
   toolshed.g2.bx.psu.edu/repos/iuc/abricate/abricate_list/.*:
     context:
-      minimum_singularity_version: '0.8'
+      resolve_dependencies_up_to_version: '0.7'
   toolshed.g2.bx.psu.edu/repos/iuc/abritamr/abritamr/.*:
     mem: 12  # TODO: add to shared-db
   toolshed.g2.bx.psu.edu/repos/iuc/abyss/abyss-pe/.*:
@@ -1530,7 +1522,7 @@ tools:
     inherits: toolshed.g2.bx.psu.edu/repos/iuc/bandage/bandage_image/.*
   toolshed.g2.bx.psu.edu/repos/iuc/barrnap/barrnap/.*:
     context:
-      minimum_singularity_version: 1.2.1
+      resolve_dependencies_up_to_version: 1.2.0
     cores: 3
     mem: 11.5
     rules:
@@ -1543,37 +1535,37 @@ tools:
     mem: 11.5
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_annotate/bcftools_annotate/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_call/bcftools_call/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_cnv/bcftools_cnv/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_concat/bcftools_concat/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_convert_from_vcf/bcftools_convert_from_vcf/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_convert_to_vcf/bcftools_convert_to_vcf/.*:
     context:
-      minimum_singularity_version: 1.9+galaxy1
+      resolve_dependencies_up_to_version: '1.9'
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_filter/bcftools_filter/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_gtcheck/bcftools_gtcheck/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_isec/bcftools_isec/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_merge/bcftools_merge/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_mpileup/bcftools_mpileup/.*:
     context:
-      minimum_singularity_version: 1.9+galaxy2
+      resolve_dependencies_up_to_version: '1.9'
     cores: 7
     mem: 26.8
     rules:
@@ -1595,30 +1587,30 @@ tools:
       mem: 3.8
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_query/bcftools_query/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_query_list_samples/bcftools_query_list_samples/.*:
     context:
-      minimum_singularity_version: 1.22+galaxy0
+      resolve_dependencies_up_to_version: 1.15.1+galaxy4
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_reheader/bcftools_reheader/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_roh/bcftools_roh/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_stats/bcftools_stats/.*:
     context:
-      minimum_singularity_version: '1.10'
+      resolve_dependencies_up_to_version: '1.9'
   toolshed.g2.bx.psu.edu/repos/iuc/bcftools_view/bcftools_view/.*:
     context:
-      minimum_singularity_version: 1.15.1+galaxy2
+      resolve_dependencies_up_to_version: 1.15.1+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/bedtools/bedtools.*:
     mem: 12
   toolshed.g2.bx.psu.edu/repos/iuc/bedtools/bedtools_coveragebed/.*:
     context:
-      minimum_singularity_version: 2.27.0.1
+      resolve_dependencies_up_to_version: 2.27.0.0
   toolshed.g2.bx.psu.edu/repos/iuc/bedtools/bedtools_intersectbed/.*:
     context:
-      minimum_singularity_version: 2.27.0.1
+      resolve_dependencies_up_to_version: 2.27.0.0
     scheduling:
       accept:
       - pulsar
@@ -1630,10 +1622,10 @@ tools:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/iuc/biom_add_metadata/biom_add_metadata/.*:
     context:
-      minimum_singularity_version: 2.1.15+galaxy1
+      resolve_dependencies_up_to_version: 2.1.15+galaxy0
   toolshed.g2.bx.psu.edu/repos/iuc/biom_convert/biom_convert/.*:
     context:
-      minimum_singularity_version: 2.1.5.3
+      resolve_dependencies_up_to_version: 2.1.5.0
     mem: 12
   toolshed.g2.bx.psu.edu/repos/iuc/breseq/breseq/.*:
     cores: 4
@@ -1651,7 +1643,7 @@ tools:
       mem: 30.7
   toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/[^3].*:
     context:
-      minimum_singularity_version: 5.0.0+galaxy0
+      resolve_dependencies_up_to_version: 4.1.4
     cores: 16
     mem: 150
     scheduling:
@@ -1735,8 +1727,8 @@ tools:
       cores: 8
       mem: 30.7
   toolshed.g2.bx.psu.edu/repos/iuc/calculate_numeric_param/calculate_numeric_param/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/cat_bins/cat_bins/.*:
     cores: 5
     mem: 19.1
@@ -1764,11 +1756,11 @@ tools:
     cores: 1
     mem: 3.8
   toolshed.g2.bx.psu.edu/repos/iuc/circos/circgraph/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/circos/circgraph/0.9-RC2:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/circos/circos/.*:
     cores: 2
     mem: 7.6
@@ -1776,8 +1768,8 @@ tools:
       accept:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/iuc/circos/circos[^/]*/0.69.8\+galaxy1:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/circos/circos_bundlelinks/.*:
     cores: 5
     mem: 19.1
@@ -1810,8 +1802,8 @@ tools:
       cores: 9
       mem: 34.5
   toolshed.g2.bx.psu.edu/repos/iuc/compose_text_param/compose_text_param/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/concoct.*:
     mem: 10
   toolshed.g2.bx.psu.edu/repos/iuc/coverm_.*:
@@ -1840,22 +1832,22 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotqualityprofile/dada2_plotQualityProfile/.*:
     mem: 12
   toolshed.g2.bx.psu.edu/repos/iuc/datamash_[^/]*/datamash_[^/]*/1\.0\.6:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/datamash_ops/datamash_ops/.*:
     context:
-      minimum_singularity_version: 1.8+galaxy0
+      resolve_dependencies_up_to_version: 1.1.0+galaxy2
     cores: 1
     mem: 3.8
   toolshed.g2.bx.psu.edu/repos/iuc/datamash_transpose/datamash_transpose/1.8\+galaxy.:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/datamash_transpose/datamash_transpose/1.9\+galaxy0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/describe_samples/describe_samples/.*:
     context:
-      minimum_singularity_version: 2.15.1+galaxy0
+      resolve_dependencies_up_to_version: 2.9.1
   toolshed.g2.bx.psu.edu/repos/iuc/deseq2/deseq2/.*:
     cores: 3
     mem: 11.5
@@ -1882,8 +1874,8 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/egsea/egsea/.*:
     mem: 8
   toolshed.g2.bx.psu.edu/repos/iuc/ena_upload/ena_upload/.*:
-    params:  # 21/5/26 I have no idea what the below note means. Can it run with singularity or not? Assume it can when refactoring unless EU says otherwise.
-      singularity_enabled: false  # 21/3/24: testing ena_upload with singularity_enabled not true
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/exonerate/exonerate/.*:
     context:
       test_cores: 4
@@ -1901,7 +1893,7 @@ tools:
     mem: 15.3
   toolshed.g2.bx.psu.edu/repos/iuc/fastp/fastp/.*:
     context:
-      minimum_singularity_version: 0.24.0+galaxy3
+      resolve_dependencies_up_to_version: 0.24.0+galaxy0
     cores: 5
     mem: 19.1
   toolshed.g2.bx.psu.edu/repos/iuc/fastplong/fastplong/.*:
@@ -1912,13 +1904,21 @@ tools:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/.*:
     context:
-      minimum_singularity_version: 1.6.0.2
+      resolve_dependencies_up_to_version: 1.6.0.1
   toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/1.6.2:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
+  toolshed.g2.bx.psu.edu/repos/iuc/feelnc/feelnc/.*:
+    cores: 8
+    mem: 30.7
+    rules:
+    - id: feelnc_small_input_rule
+      if: input_size < 2
+      cores: 3
+      mem: 11.5
   toolshed.g2.bx.psu.edu/repos/iuc/filter_tabular/filter_tabular/.*:
     context:
-      minimum_singularity_version: 3.3.0
+      resolve_dependencies_up_to_version: 3.1.2
   toolshed.g2.bx.psu.edu/repos/iuc/filtlong/filtlong/.*:
     mem: 12  # TODO: this overrides tpv shared entry giving 50G to each job. It could be changed to a linear function of input size
     rules:
@@ -1970,77 +1970,77 @@ tools:
       mem: 7.6
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_actionable_mutations/gemini_actionable_mutations/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_amend/gemini_amend/.*:
     context:
-      minimum_singularity_version: 0.18.1.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_annotate/gemini_annotate/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.1
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_burden/gemini_burden/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_comp_hets/gemini_comp_hets/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_db_info/gemini_db_info/.*:
     context:
-      minimum_singularity_version: 0.18.1.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_de_novo/gemini_de_novo/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_dump/gemini_dump/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_fusions/gemini_fusions/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_gene_wise/gemini_gene_wise/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_interactions/gemini_interactions/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_load/gemini_load/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
     cores: 3
     mem: 11.5
     params:
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_lof_sieve/gemini_lof_sieve/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_mendel_errors/gemini_mendel_errors/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_pathways/gemini_pathways/.*:
     context:
-      minimum_singularity_version: 0.18.1.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_qc/gemini_qc/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_query/gemini_query/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_recessive_and_dominant/gemini_recessive_and_dominant/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_region/gemini_region/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_roh/gemini_roh/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_set_somatic/gemini_set_somatic/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_stats/gemini_stats/.*:
     context:
-      minimum_singularity_version: 0.20.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/gemini_windower/gemini_windower/.*:
     context:
-      minimum_singularity_version: 0.18.1.1
+      resolve_dependencies_up_to_version: 0.18.1.0
   toolshed.g2.bx.psu.edu/repos/iuc/genrich/genrich/.*:
     mem: 10
   toolshed.g2.bx.psu.edu/repos/iuc/getorganelle/get_annotated_regions_from_gb/.*:
@@ -2106,7 +2106,7 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/hisat2/hisat2/.*:
     context:
       max_concurrent_job_count_for_tool_user: 4
-      minimum_singularity_version: '2.2.3+galaxy0'
+      resolve_dependencies_up_to_version: 2.2.2+galaxy0
     params:
       tmp_dir: true
     scheduling:
@@ -2126,48 +2126,48 @@ tools:
       cores: 36
       mem: 500
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_alimask/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_hmmalign/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_hmmbuild/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_hmmconvert/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_hmmemit/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_hmmfetch/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_hmmscan/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_hmmsearch/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_jackhmmer/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_nhmmer/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_nhmmscan/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/hmmer3/hmmer_phmmer/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/humann.*:
     mem: 10
   toolshed.g2.bx.psu.edu/repos/iuc/humann/humann/.*:
     context:
       max_concurrent_job_count_for_tool_user: 4
       test_cores: 2
-      minimum_singularity_version: 3.7+galaxy0
+      resolve_dependencies_up_to_version: 3.6.0+galaxy0
     cores: 16
     mem: 62
     rules:
@@ -2253,8 +2253,8 @@ tools:
     cores: 3
     mem: 11.5
   toolshed.g2.bx.psu.edu/repos/iuc/jbrowse/jbrowse[^/]*/1.16.1\+galaxy0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/jcvi_gff_stats/jcvi_gff_stats/.*:
     mem: 8
   toolshed.g2.bx.psu.edu/repos/iuc/jellyfish/jellyfish/.*:
@@ -2377,8 +2377,8 @@ tools:
       accept:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/iuc/map_param_value/map_param_value/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/medaka_.*:
     rules:
     - id: medaka_conda_rule
@@ -2484,8 +2484,8 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/metaphlan2/metaphlan2/.*:
     inherits: toolshed.g2.bx.psu.edu/repos/iuc/metaphlan/metaphlan/.*
   toolshed.g2.bx.psu.edu/repos/iuc/miniasm/miniasm/0.2\+galaxy0:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/minimap2/minimap2/.*:
     cores: 30
     mem: 480.5
@@ -2511,19 +2511,19 @@ tools:
       - pulsar-quick
   toolshed.g2.bx.psu.edu/repos/iuc/mlst/mlst/.*:
     context:
-      minimum_singularity_version: 2.16.1
+      resolve_dependencies_up_to_version: '2.9'
   toolshed.g2.bx.psu.edu/repos/iuc/mlst/mlst_list/.*:
     context:
-      minimum_singularity_version: 2.16.1
+      resolve_dependencies_up_to_version: '2.9'
   toolshed.g2.bx.psu.edu/repos/iuc/mosdepth/mosdepth/.*:
     cores: 2
     mem: 7.6
   toolshed.g2.bx.psu.edu/repos/iuc/mothur.*:
+    context:
+      resolver: docker
     params:
-      docker_enabled: true
       docker_run_extra_arguments: --pids-limit 10000 --ulimit fsize=1000000000 
         --env TERM=vt100
-      singularity_enabled: false
   toolshed.g2.bx.psu.edu/repos/iuc/mothur_align_seqs/mothur_align_seqs/.*:
     cores: 12
     mem: 46.0
@@ -2749,10 +2749,10 @@ tools:
     cores: 8
     mem: 31
   toolshed.g2.bx.psu.edu/repos/iuc/mummer_nucmer/mummer_nucmer/.*:
+    context:
+      resolver: conda_singularity
     cores: 8
     mem: 31
-    params:  # This tool was running on pulsar with singularity_enabled: true until July '25
-      singularity_enabled: false  # set false because version 4.0.0+galaxy1 does not pass tests with singularity unlike previous versions
     rules:
     - id: mummer_nucmer_small_input_rule
       if: input_size < 0.01
@@ -2831,10 +2831,10 @@ tools:
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/iuc/pangolin/pangolin/.*:
     context:
-      minimum_singularity_version: 3.1.16+galaxy0
+      resolve_dependencies_up_to_version: 3.1.14+galaxy1
   toolshed.g2.bx.psu.edu/repos/iuc/pear/iuc_pear/.*:
     context:
-      minimum_singularity_version: 0.9.6.2
+      resolve_dependencies_up_to_version: 0.9.6.1
     cores: 7
     mem: 26.8
     scheduling:
@@ -2860,8 +2860,8 @@ tools:
       accept:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/iuc/pick_value/pick_value/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/picrust.*:
     cores: 2
     mem: 10
@@ -2889,8 +2889,8 @@ tools:
     cores: 6
     mem: 23
   toolshed.g2.bx.psu.edu/repos/iuc/pmids_to_pubtator_matrix/pmids_to_pubtator_matrix/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/polypolish/polypolish/.*:
     mem: 23
   toolshed.g2.bx.psu.edu/repos/iuc/porechop/porechop/.*:
@@ -2974,7 +2974,7 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/quast/quast/.*:
     context:
       max_concurrent_job_count_for_tool_user: 4
-      minimum_singularity_version: 5.3.0+galaxy0
+      resolve_dependencies_up_to_version: 5.2.0+galaxy1
     cores: 4
     mem: 16
     rules:
@@ -2989,7 +2989,7 @@ tools:
       mem: 62
   toolshed.g2.bx.psu.edu/repos/iuc/query_tabular/query_tabular/.*:
     context:
-      minimum_singularity_version: 3.3.0
+      resolve_dependencies_up_to_version: 3.2.0
   toolshed.g2.bx.psu.edu/repos/iuc/ragtag/ragtag/.*:
     cores: 8
     mem: 30.7
@@ -3050,6 +3050,9 @@ tools:
       - pulsar
       - pulsar-training-large
       - pulsar-quick
+  toolshed.g2.bx.psu.edu/repos/iuc/rna_starsolo/rna_starsolo/.*:
+    params:
+      tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/iuc/rnaspades/rnaspades/.*:
     context:
       max_concurrent_job_count_for_tool_user: 3
@@ -3068,9 +3071,6 @@ tools:
       if: 0.005 <= input_size < 2
       cores: 8
       mem: 30.7
-  toolshed.g2.bx.psu.edu/repos/iuc/rna_starsolo/rna_starsolo/.*:
-    params:
-      tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/iuc/roary/roary/.*:
     cores: 8
     mem: 30.7
@@ -3263,11 +3263,11 @@ tools:
       accept:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/iuc/snpeff/snpEff_get_chr_names/.*:
-    params:
-      singularity_enabled: false  # both installed versions pass tests without singularity enabled, fail 1/2 with singularity enabled
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/snpfreqplot/snpfreqplot/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/iuc/snpsift/snpSift_annotate/.*:
     cores: 3
     mem: 11.5
@@ -3418,14 +3418,14 @@ tools:
       mem: 11.5
   toolshed.g2.bx.psu.edu/repos/iuc/sqlite_to_tabular/sqlite_to_tabular/.*:
     context:
-      minimum_singularity_version: 3.2.1
+      resolve_dependencies_up_to_version: 3.2.0
   toolshed.g2.bx.psu.edu/repos/iuc/squirrel_phylo/squirrel_phylo/.*:
     cores: 5
     mem: 19.1
   toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/.*:
     context:
       max_concurrent_job_count_for_tool_user: 2
-      minimum_singularity_version: 3.0.5+galaxy3
+      resolve_dependencies_up_to_version: 3.0.5+galaxy1
     cores: 3
     mem: 11.5
     params:
@@ -3433,14 +3433,14 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fastq_dump/.*:
     context:
       max_concurrent_job_count_for_tool_user: 2
-      minimum_singularity_version: 3.0.5+galaxy3
+      resolve_dependencies_up_to_version: 3.0.5+galaxy1
     cores: 3
     mem: 11.5
     params:
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/sam_dump/.*:
     context:
-      minimum_singularity_version: 3.0.5+galaxy3
+      resolve_dependencies_up_to_version: 3.0.5+galaxy1
     cores: 3
     mem: 11.5
   toolshed.g2.bx.psu.edu/repos/iuc/stacks.*:
@@ -3485,10 +3485,10 @@ tools:
     cores: 4
     mem: 15.5
   toolshed.g2.bx.psu.edu/repos/iuc/stringtie/stringtie/.*:
+    context:
+      resolver: conda_singularity
     cores: 5
     mem: 19.1
-    params:
-      singularity_enabled: false  # switched back to conda because of unexplained job failure, 2/7/26
     rules:
     - id: stringtie_small_input_rule
       if: input_size < 0.2
@@ -3527,10 +3527,10 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/trinity/trinity/.*:
     context:
       input_size_limit: 30
-    params:
-      tmp_dir: true
     cores: 60
     mem: 961
+    params:
+      tmp_dir: true
     scheduling:
       accept:
       - pulsar
@@ -3566,7 +3566,7 @@ tools:
     - id: trinity_v2_15_1_container_override_rule
       if: helpers.tool_version_eq(tool, "2.15.1+galaxy0")
       params:
-        singularity_container_id_override:
+        singularity_container_id_override: 
           /cvmfs/singularity.galaxyproject.org/all/trinity:2.15.1--pl5321h146fbdb_3
   toolshed.g2.bx.psu.edu/repos/iuc/trinity_filter_low_expr_transcripts/trinity_filter_low_expr_transcripts/.*:
     scheduling:
@@ -3589,7 +3589,7 @@ tools:
     - id: trinity_v2_15_1_container_override_rule
       if: helpers.tool_version_eq(tool, "2.15.1+galaxy0")
       params:
-        singularity_container_id_override:
+        singularity_container_id_override: 
           /cvmfs/singularity.galaxyproject.org/all/trinity:2.15.1--pl5321h146fbdb_3
   toolshed.g2.bx.psu.edu/repos/iuc/trycycler_cluster/trycycler_cluster/.*:
     cores: 9
@@ -3668,7 +3668,7 @@ tools:
   toolshed.g2.bx.psu.edu/repos/iuc/unicycler/unicycler/.*:
     context:
       max_concurrent_job_count_for_tool_user: 4
-      minimum_singularity_version: 0.4.7.0
+      resolve_dependencies_up_to_version: 0.4.1.1
     cores: 16
     mem: 150
     scheduling:
@@ -3690,10 +3690,10 @@ tools:
     cores: 6
     mem: 23.0
   toolshed.g2.bx.psu.edu/repos/iuc/verkko/verkko/.*:
+    context:
+      resolver: conda_singularity
     cores: 16
     mem: 200
-    params:
-      singularity_enabled: false  # use specific conda env with pinned snakemake version
     scheduling:
       require:
       - verkko_venv
@@ -3711,7 +3711,7 @@ tools:
       - pulsar
   toolshed.g2.bx.psu.edu/repos/lparsons/cutadapt/cutadapt/.*:
     context:
-      minimum_singularity_version: 4.0+galaxy0
+      resolve_dependencies_up_to_version: 3.7+galaxy0
     cores: 5
     mem: 19.1
   toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/.*:
@@ -3733,17 +3733,17 @@ tools:
       cores: 8
       mem: 30.7
   toolshed.g2.bx.psu.edu/repos/marie-tremblay-metatoul/nmr_alignment/NmrAlignment/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/maxlcummins/emmtyper/emmtyper/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/mbernt/maxbin2/maxbin2/.*:
     cores: 12
     mem: 46.0
   toolshed.g2.bx.psu.edu/repos/mvdbeek/concatenate_multiple_datasets/cat_multiple/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/nilesh/rseqc/rseqc_RPKM_saturation/.*:
     cores: 8
     mem: 30.7
@@ -3836,27 +3836,27 @@ tools:
       if: input_size >= 60
       fail: Too much data, please don't use Spades for this
   toolshed.g2.bx.psu.edu/repos/padge/clipkit/clipkit/.*:     # no singularity container, works with conda
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/peterjc/get_orfs_or_cdss/get_orfs_or_cdss/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/peterjc/seq_select_by_id/seq_select_by_id/.*:
     mem: 12
   toolshed.g2.bx.psu.edu/repos/pjbriggs/macs21/macs2_1_peakcalling/.*:
+    context:
+      resolver: conda_singularity
     cores: 9
     mem: 34.5
-    params:
-      singularity_enabled: false
   toolshed.g2.bx.psu.edu/repos/pjbriggs/rnachipintegrator/rnachipintegrator_canonical_genes/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/pjbriggs/rnachipintegrator/rnachipintegrator_wrapper/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/.*:
     context:
-      minimum_singularity_version: 0.36.6
+      resolve_dependencies_up_to_version: 0.36.5
     cores: 3
     mem: 11.5
     scheduling:
@@ -3873,47 +3873,46 @@ tools:
       cores: 2
       mem: 7.6
   toolshed.g2.bx.psu.edu/repos/proteaglycosciences/glycombo/glycombo/.*:
-    params:
-      docker_enabled: true
-      singularity_enabled: false
+    context:
+      resolver: docker
   toolshed.g2.bx.psu.edu/repos/q2d2/qiime2.*:
+    context:
+      resolver: docker
     mem: 8
     params:
-      docker_enabled: true
-      singularity_enabled: false
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__longitudinal__nmit/qiime2__longitudinal__nmit/.*:
     mem: 8
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_pear_stats/pearStat/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_abundance_factor/phyloseq_abundance/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_abundance_taxonomy/phyloseq_taxonomy/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_deseq2/phyloseq_DESeq2/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_net/phyloseq_net/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_richness/phyloseq_richness/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_reheader/rename/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_symmetric_plot/symmetricPlot/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_uc2otutable/uclust2otutable/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/r-lannes/cut_include_exclude/cut_fr/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/richard-burhans/ncbi_fcs_adaptor/ncbi_fcs_adaptor/.*:
     mem: 15.6
   toolshed.g2.bx.psu.edu/repos/richard-burhans/rdeval/rdeval_report/.*:
@@ -3951,8 +3950,8 @@ tools:
     params:
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/saskia-hiltemann/krona_text/krona-text/.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/simon-gladman/velvetoptimiser/velvetoptimiser/.*:
     cores: 4
     mem: 15.3
@@ -3972,14 +3971,6 @@ tools:
   toolshed.g2.bx.psu.edu/repos/thanhlv/clinker/clinker/.*:
     cores: 1
     mem: 3.8
-  toolshed.g2.bx.psu.edu/repos/iuc/feelnc/feelnc/.*:
-    cores: 8
-    mem: 30.7
-    rules:
-    - id: feelnc_small_input_rule
-      if: input_size < 2
-      cores: 3
-      mem: 11.5
   toolshed.g2.bx.psu.edu/repos/ufz/genomad_end_to_end/genomad_end_to_end/.*:
     mem: 23
   toolshed.g2.bx.psu.edu/repos/wolma/mimodd_aln/mimodd_align/.*:
@@ -4000,10 +3991,10 @@ tools:
     cores: 5
     mem: 19.1
   .*data_manager.*:
+    context:
+      resolver: singularity
     cores: 5
     mem: 19.1
-    params:
-      singularity_enabled: true
   .*data_manager_bwa_mem2_index_builder.*:
     cores: 6
     mem: 125
@@ -4020,10 +4011,10 @@ tools:
     cores: 5
     mem: 19.1
   .*data_manager_gtdbtk_database_installer.*:
+    context:
+      resolver: singularity
     cores: 5
     mem: 19.1
-    params:
-      singularity_enabled: true
   .*data_manager_humann2_database_downloader.*:
     cores: 5
     mem: 19.1
@@ -4034,8 +4025,8 @@ tools:
     cores: 5
     mem: 19.1
   .*data_manager_sam_fasta_index_builder.*:
-    params:
-      singularity_enabled: false
+    context:
+      resolver: conda_singularity
   .*hisat2_index_builder_data_manager.*:
     cores: 5
     mem: 19.1
@@ -4052,8 +4043,8 @@ tools:
     params:
       tmp_dir: true
   CONVERTER_archive_to_directory:
-    params:
-      singularity_enabled: true
+    context:
+      resolver: singularity
   CONVERTER_bam_to_bigwig_0:
     inherits: wig_to_bigWig
   CONVERTER_bam_to_coodinate_sorted_bam:  # TODO: linear input size rule
@@ -4109,10 +4100,10 @@ tools:
       alphafold_db: /data
       pulsar_docker_volumes: 
         $job_directory:rw,$tool_directory:ro,/tmp:rw,/data/alphafold:/data:ro
+      resolver: docker
     cores: 16
     mem: 130
     params:
-      docker_enabled: true
       docker_run_extra_arguments: --gpus all --env ALPHAFOLD_AA_LENGTH_MIN=16 
         --env ALPHAFOLD_AA_LENGTH_MAX=3000 --env ALPHAFOLD_DB={alphafold_db}
       tmp_dir: true
@@ -4125,10 +4116,10 @@ tools:
     params:
       tmp_dir: true
   cellranger:
+    context:
+      resolver: singularity
     cores: 8
     mem: 80
-    params:
-      singularity_enabled: true
     rules:
     - id: cellranger_group_access_rule
       if: |
@@ -4141,10 +4132,10 @@ tools:
   dorado_error_correct_alpha:
     inherits: toolshed.g2.bx.psu.edu/repos/galaxy-australia/dorado/dorado/.*
   gtdbtk_classify_wf_test:
+    context:
+      resolver: singularity
     cores: 16
     mem: 60
-    params:
-      singularity_enabled: true
   interactive_tool_.*:
     context:
       require_login: true
@@ -4169,10 +4160,10 @@ tools:
         shell: /bin/bash
         identifier: quay.io/galaxy/docker-rstudio-notebook:24.2
   join1:
+    context:
+      resolver: singularity
     cores: 5
     mem: 19.1
-    params:
-      singularity_enabled: true
     rules:
     - id: join1_small_input_rule
       if: input_size < 10
@@ -4219,8 +4210,8 @@ tools:
       mem: 3.8
   ucsc_bigbedtobed:
     inherits: wig_to_bigWig
-    params:
-      singularity_enabled: true
+    context:
+      resolver: singularity
   upload1:
     params:
       tmp_dir: true
