@@ -16,7 +16,7 @@ destinations:
         metadata_strategy: extended
     rules:
       - id: slurm_destination_singularity_rule
-        if: (resolver == 'singularity') or (resolve_dependencies_up_to_version is not None and helpers.tool_version_gt(tool, resolve_dependencies_up_to_version))
+        if: (resolver == 'singularity' and resolve_dependencies_up_to_version is None) or helpers.tool_version_gt(tool, resolve_dependencies_up_to_version)
         params:
             singularity_enabled: true
             singularity_volumes: '{ slurm_singularity_volumes }'
@@ -53,7 +53,7 @@ destinations:
       persistence_directory: /mnt/pulsar/files/persisted_data
     rules:
       - id: pulsar_destination_singularity_rule
-        if: (resolver == 'singularity') or (resolve_dependencies_up_to_version is not None and helpers.tool_version_gt(tool, resolve_dependencies_up_to_version))
+        if: (resolver == 'singularity' and resolve_dependencies_up_to_version is None) or helpers.tool_version_gt(tool, resolve_dependencies_up_to_version)
         params:
             singularity_enabled: true
             singularity_volumes: '{ pulsar_singularity_volumes }'
