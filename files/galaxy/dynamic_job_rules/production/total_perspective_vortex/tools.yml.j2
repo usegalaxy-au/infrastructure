@@ -2383,8 +2383,8 @@ tools:
     rules:
     - id: medaka_conda_rule
       if: helpers.tool_version_eq(tool, "2.1.1+galaxy0")
-      params:
-        singularity_enabled: false  # cffi installed in conda env alongside requirements
+      context:
+        resolver: conda_singularity  # cffi installed in conda env alongside requirements
       scheduling:
         require:
         - medaka_venv_211
