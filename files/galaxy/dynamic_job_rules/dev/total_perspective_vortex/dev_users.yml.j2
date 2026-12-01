@@ -62,8 +62,9 @@ users:
             except:
               pass
           enable_singularity
-        context:
-          resolver: singularity
+        params:
+          singularity_enabled: True
+          dependency_resolution: none
       - id: conda_test_user_rule
         if: |
           disable_docker_and_singularity = False
@@ -73,8 +74,9 @@ users:
             except:
               pass
           disable_docker_and_singularity
-        context:
-          resolver: conda_singularity
+        params:
+          singularity_enabled: False
+          docker_enabled: False
       - id: pulsar_test_user_rule
         if: |
           require_pulsar = False

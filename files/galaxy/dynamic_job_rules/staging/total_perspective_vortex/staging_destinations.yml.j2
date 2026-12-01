@@ -14,83 +14,49 @@ destinations:
         metadata_strategy: extended
     rules:
       - id: slurm_destination_singularity_rule
-        if: (resolver == 'singularity' and resolve_dependencies_up_to_version is None) or helpers.tool_version_gt(tool, resolve_dependencies_up_to_version)
+        if: entity.params.get('singularity_enabled')
         params:
-            singularity_enabled: true
-            singularity_volumes: '{ slurm_singularity_volumes }'
-            singularity_default_container_id: '{ singularity_default_container_id }'
-      - id: slurm_destination_conda_singularity_rule
-        if: (resolver == 'conda_singularity') or (resolve_dependencies_up_to_version is not None and helpers.tool_version_lte(tool, resolve_dependencies_up_to_version))
-        params:
-            singularity_enabled: true
-            singularity_volumes: '{ slurm_conda_singularity_volumes }'
-            singularity_default_container_id: '{ singularity_default_container_id }'
-            container_override:
-            - type: singularity
-              shell: /bin/bash
-              resolve_dependencies: true
-              identifier: '{ conda_singularity_base_id }'
+            singularity_volumes: "{{ slurm_singularity_volumes }}"
+            singularity_default_container_id: "{{ singularity_default_container_id }}"
       - id: slurm_destination_docker_rule
-        if: resolver == 'docker'
+        if: entity.params.get('docker_enabled')
         params:
-            docker_enabled: true
-            docker_volumes: '{ slurm_docker_volumes }'
+            docker_volumes: "{{ slurm_docker_volumes }}"
             docker_memory: '{mem}G'
             docker_sudo: false
   _pulsar_destination:
     abstract: true
     params:
-      job_working_directory: "{{ galaxy_pulsar_job_working_directory }}"  # TODO: overriding JWD here does not work, try to fix this
       submit_native_specification: "--nodes=1 --ntasks={cores} --ntasks-per-node={cores} --mem={round(mem*1024)} --partition={partition}"
-      jobs_directory: /mnt/pulsar/files/staging # TODO: this could be a variable
+      jobs_directory: /mnt/pulsar/files/staging
       transport: curl
       remote_metadata: 'false'
-      # metadata_strategy: 'extended' # TODO: this may work in future with remote_metadata set to true and galaxy venv on pulsar
       default_file_action: remote_transfer
       outputs_to_working_directory: false
       dependency_resolution: remote
       rewrite_parameters: 'true'
-      persistence_directory: /mnt/pulsar/files/persisted_data # TODO: this could be a variable
-
+      persistence_directory: /mnt/pulsar/files/persisted_data
     rules:
       - id: pulsar_destination_singularity_rule
-        if: (resolver == 'singularity' and resolve_dependencies_up_to_version is None) or helpers.tool_version_gt(tool, resolve_dependencies_up_to_version)
+        if: entity.params.get('singularity_enabled')
         params:
-            singularity_enabled: true
-            singularity_volumes: '{ pulsar_singularity_volumes }'
+            singularity_volumes: "{{ pulsar_singularity_volumes }}"
             container_resolvers: 
                 - type: explicit_singularity
                 - type: mulled_singularity
-            singularity_default_container_id: '{ singularity_default_container_id }'
+            singularity_default_container_id: "{{ singularity_default_container_id }}"
         env:
           SINGULARITY_CACHEDIR: /mnt/pulsar/deps/singularity
           SINGULARITY_TMPDIR: /mnt/pulsar/deps/singularity/tmp
-      - id: pulsar_destination_conda_singularity_rule
-        if: (resolver == 'conda_singularity') or (resolve_dependencies_up_to_version is not None and helpers.tool_version_lte(tool, resolve_dependencies_up_to_version))
-        params:
-            singularity_enabled: true
-            singularity_volumes: '{ pulsar_conda_singularity_volumes }'
-            singularity_default_container_id: '{ singularity_default_container_id }'
-            container_override:
-            - type: singularity
-              shell: /bin/bash
-              resolve_dependencies: true
-              identifier: '{ conda_singularity_base_id }'
+
       - id: pulsar_destination_docker_rule
-        if: resolver == 'docker'
+        if: entity.params.get('docker_enabled')
         params:
-            docker_enabled: true
-            docker_volumes: '{ pulsar_docker_volumes }'
+            docker_volumes: "{{ pulsar_docker_volumes }}"
             docker_set_user: '1000'
             docker_memory: '{mem}G'
             docker_sudo: false
-      - id: pulsar_jobs_set_object_store_if_unset
-        # we have an object store for pulsar jobs
-        # but object store set at the user level takes priority
-        if: not entity.params.get('object_store_id')
-        params:
-          object_store_id: dev_objects_4_pulsar
-    
+  
   slurm:
     inherits: _slurm_destination
     max_cores: 4

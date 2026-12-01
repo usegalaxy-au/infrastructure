@@ -105,8 +105,10 @@ users:
               except:
                 pass
             enable_singularity
-          context:
-            resolver: singularity
+          params:
+            singularity_enabled: True
+            docker_enabled: False
+            dependency_resolution: none
         - id: conda_test_user_rule
           if: |
             disable_docker_and_singularity = False
@@ -116,8 +118,9 @@ users:
               except:
                 pass
             disable_docker_and_singularity
-          context:
-            resolver: conda_singularity
+          params:
+            singularity_enabled: False
+            docker_enabled: False
     jenkins_bot@usegalaxy.org.au:
       inherits: test_user
       cores: test_cores

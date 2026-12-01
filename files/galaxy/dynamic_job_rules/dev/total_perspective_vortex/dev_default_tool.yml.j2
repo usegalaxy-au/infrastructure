@@ -13,25 +13,12 @@ tools:
       max_concurrent_job_count_for_tool_user: null
       require_login: false
 
-      # resolver selection
-      # resolver choices are 'default' (i.e. add nothing to params around singularity/docker)
-      # or 'singularity', 'docker', or 'conda_singularity'. Parameters are set in destination rules
-      # as a result of this variable
-      resolver: default
-      # Older versions of a tool may not have working containers, so need conda dependencies resolved (equivalent of conda_singularity)
-      # up to a specific version
-      resolve_dependencies_up_to_version: null
-
       # singularity and docker
+      singularity_default_container_id: "{{ singularity_default_container_id }}"
       slurm_singularity_volumes: "{{ slurm_singularity_volumes }}"
-      slurm_conda_singularity_volumes: "{{ slurm_singularity_volumes }},{{ galaxy_conda_prefix }}:rw"
       slurm_docker_volumes: "{{ slurm_docker_volumes }}"
       pulsar_singularity_volumes: "{{ pulsar_singularity_volumes }}"
-      pulsar_conda_singularity_volumes: "{{ pulsar_singularity_volumes }},/mnt/pulsar/deps/_conda:rw"
       pulsar_docker_volumes: "{{ pulsar_docker_volumes }}"
-
-      singularity_default_container_id: "{{ singularity_default_container_id }}"
-      conda_singularity_base_id: "{{ conda_singularity_base_id }}"
 
       # training destination overridable cores/mem values
       slurm_training_max_cores: 2
@@ -43,7 +30,6 @@ tools:
       OOM_RESUBMIT_MAX_ATTEMPTS: 2  # Job will run at most 3 times
       OOM_SCALING_FACTOR: 2  # Each succssive attempt will use 2x the memory of the previous attempt
       OOM_SCALING_CAP: 62.5  # 125 on production
-
     scheduling:
       reject:
         - offline
