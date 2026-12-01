@@ -13,16 +13,15 @@ tools:
       require:
         - interactive_pulsar
   toolshed.g2.bx.psu.edu/repos/.*:  # All toolshed tools have singularity enabled by default
-    params:
-      singularity_enabled: true
   aagi_.*:
+    context:
+      resolver: docker
     cores: 4
     mem: 8
     env:
       DOCKERHUB_USERNAME: aagisupport
       DOCKERHUB_PASSWORD: "{{ vault_aagi_dockerhub_password }}"
     params:
-      docker_enabled: true
       docker_sudo: false
       require_container: true
       docker_cmd: 'docker login -u $DOCKERHUB_USERNAME -p $DOCKERHUB_PASSWORD && docker'
@@ -39,7 +38,6 @@ tools:
     cores: 4
     mem: 8
     params:
-      singularity_enabled: true
       singularity_run_extra_arguments: --nv
     scheduling:
       accept:
@@ -62,47 +60,41 @@ tools:
   pbgcpp:
     cores: 2
     params:
-      singularity_enabled: True
       singularity_volumes: '$defaults,/cvmfs:ro'
       singularity_default_container_id: '/cvmfs/singularity.galaxyproject.org/all/python:3.8.3'
   pbmm2:
-    cores: 2
     params:
-      singularity_enabled: True
       singularity_volumes: '$defaults,/cvmfs:ro'
       singularity_default_container_id: '/cvmfs/singularity.galaxyproject.org/all/python:3.8.3'
   cellranger:
     cores: 4
     params:
-      singularity_enabled: True
       singularity_volumes: '$defaults,/cvmfs:ro'
   fgenesh:
     cores: 4
     params:
-      singularity_enabled: True
       singularity_volumes: '$defaults,/cvmfs:ro'
   GlyComboCLI:
     cores: 4
     params:
-      singularity_enabled: True
       singularity_volumes: '$defaults,/cvmfs:ro'
   phastest:
-    cores: 2
     context:
+      resolver: docker
       slurm_docker_volumes: "$defaults,/mnt/galaxy/local_tools/db/phastest:/home/phastest/phastest-app/DB:ro"
+    cores: 2
     params:
-      docker_enabled: true
       docker_sudo: false
       require_container: true
     scheduling:
       require:
         - slurm
   phastest_dev:
-    cores: 2
     context:
+      resolver: docker
       slurm_docker_volumes: "$defaults,/mnt/galaxy/local_tools/db/phastest:/home/phastest/phastest-app/DB:ro"
+    cores: 2
     params:
-      docker_enabled: true
       docker_sudo: false
       require_container: true
     scheduling:
@@ -111,17 +103,14 @@ tools:
   ufcg_profile:
     cores: 4
     params:
-      singularity_enabled: true
       singularity_run_extra_arguments: '--writable-tmpfs'
   ufcg_tree:
     cores: 4
     params:
-      singularity_enabled: true
       singularity_run_extra_arguments: '--writable-tmpfs'
   ufcg_align:
     cores: 4
     params:
-      singularity_enabled: true
       singularity_run_extra_arguments: '--writable-tmpfs'
 
   toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_text_file_with_recurring_lines/.*:  # Testing tool resubmission parameters
@@ -145,7 +134,6 @@ tools:
     cores: 2
     mem: 7.6
     params:
-      singularity_enabled: true
       singularity_run_extra_arguments: --writable-tmpfs
     rules:
     - id: braker3_v3_0_6_container_rule
@@ -168,10 +156,11 @@ tools:
         - pulsar
   toolshed.g2.bx.psu.edu/repos/galaxyp/msconvert/msconvert/.*:
     context:
+      resolver: conda_singularity
+    context:
      max_concurrent_job_count_for_tool_user: 1
     params:
       docker_enabled: true
-      singularity_enabled: false
       tmp_dir: true
   toolshed.g2.bx.psu.edu/repos/galaxyp/fragpipe/fragpipe/.*:
     cores: 16
@@ -200,6 +189,7 @@ tools:
       alphafold_max_input_sequences: 10
       alphafold_db: /data
       pulsar_docker_volumes: "$job_directory:rw,$tool_directory:ro,/cvmfs/data.galaxyproject.org:ro,/tmp:rw,/data/alphafold:/data:ro"
+      resolver: docker
     cores: 40
     mem: 107
     gpus: 1
@@ -209,8 +199,6 @@ tools:
       require:
         - alphafold
     params:
-      docker_enabled: true
-      singularity_enabled: false
       docker_sudo: false
       require_container: true
       docker_run_extra_arguments: "--gpus all --env ALPHAFOLD_AA_LENGTH_MIN=5 --env ALPHAFOLD_AA_LENGTH_MAX={alphafold_aa_length_max} --env ALPHAFOLD_MAX_SEQUENCES={alphafold_max_input_sequences} --env ALPHAFOLD_DB={alphafold_db}"
