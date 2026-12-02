@@ -13,6 +13,8 @@ tools:
       require:
         - interactive_pulsar
   toolshed.g2.bx.psu.edu/repos/.*:  # All toolshed tools have singularity enabled by default
+    context:
+      resolver: singularity
   aagi_.*:
     context:
       resolver: docker
