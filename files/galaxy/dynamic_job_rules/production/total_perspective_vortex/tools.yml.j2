@@ -53,8 +53,8 @@ tools:
     cores: 4
     mem: 15.3
     scheduling:
-      accept:
-      - pulsar
+      prefer:
+      - pulsar  # prefer pulsar because slurm jobs are using legacy dependencies instead of the conda environment
     rules:
     - id: cd_hit_est_small_input_rule
       if: input_size < 0.1
