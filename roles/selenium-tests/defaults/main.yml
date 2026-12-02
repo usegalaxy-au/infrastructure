@@ -1,6 +1,6 @@
 ---
 selenium_test_user: ubuntu
-selenium_test_root: /opt/selenium_testing
+selenium_test_root: /home/{{ selenium_test_user }}/selenium_testing
 selenium_test_log_dir: "{{ selenium_test_root }}/logs"
 
 # Standard 5-field cron expression
