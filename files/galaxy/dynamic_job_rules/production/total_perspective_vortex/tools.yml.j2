@@ -3955,6 +3955,7 @@ tools:
   toolshed.g2.bx.psu.edu/repos/saskia-hiltemann/krona_text/krona-text/.*:
     context:
       resolver: conda_singularity
+      slurm_conda_singularity_volumes: "{{ slurm_singularity_volumes }},/mnt/tools/tools/krona-tools:ro,{{ galaxy_conda_prefix }}:rw"
   toolshed.g2.bx.psu.edu/repos/simon-gladman/velvetoptimiser/velvetoptimiser/.*:
     cores: 4
     mem: 15.3
