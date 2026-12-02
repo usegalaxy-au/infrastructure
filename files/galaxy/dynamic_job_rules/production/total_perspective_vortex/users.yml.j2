@@ -107,6 +107,7 @@ users:
             enable_singularity
           context:
             resolver: singularity
+            resolve_dependencies_up_to_version: null
         - id: conda_test_user_rule
           if: |
             disable_docker_and_singularity = False
@@ -118,6 +119,19 @@ users:
             disable_docker_and_singularity
           context:
             resolver: conda_singularity
+            resolve_dependencies_up_to_version: null
+        - id: no_container_test_user_rule
+          if: |
+            use_resolver_default = False
+            if tool.id.startswith('toolshed') or tool.id.startswith('testtoolshed'):
+              try:
+                use_resolver_default = 'default' in [hta.user_tname for hta in job.history.tags]
+              except:
+                pass
+            use_resolver_default
+          context:
+            resolver: default
+            resolve_dependencies_up_to_version: null
     jenkins_bot@usegalaxy.org.au:
       inherits: test_user
       cores: test_cores
