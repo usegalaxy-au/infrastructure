@@ -35,7 +35,7 @@ tools:
 
       # singularity and docker
       slurm_singularity_volumes: "{{ slurm_singularity_volumes }}"
-      slurm_conda_singularity_volumes: "{{ slurm_singularity_volumes }},{{ galaxy_conda_prefix }}:rw"
+      slurm_conda_singularity_volumes: "{{ slurm_singularity_volumes }},/mnt/tools/tools:ro,{{ galaxy_conda_prefix }}:rw"
       slurm_docker_volumes: "{{ slurm_docker_volumes }}"
       pulsar_singularity_volumes: "{{ pulsar_singularity_volumes }}"
       pulsar_conda_singularity_volumes: "{{ pulsar_singularity_volumes }},/mnt/pulsar/deps/_conda:rw"
