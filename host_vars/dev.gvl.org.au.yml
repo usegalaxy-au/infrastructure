@@ -241,7 +241,12 @@ host_galaxy_config: # renamed from __galaxy_config
       proteomics.dev.gvl.org.au: "{{ galaxy_config_dir }}/themes/themes_proteomics.yml"
       singlecell.dev.gvl.org.au: "{{ galaxy_config_dir }}/themes/themes_singlecell.yml"
       dev.gvl.org.au: "{{ galaxy_config_dir }}/themes/themes_main.yml"
-    tool_data_table_config_path: "{{ galaxy_config_dir }}/local_tool_data_table_conf.xml,{{ galaxy_mutable_config_dir }}/shed_tool_data_table_conf.xml,/cvmfs/data.galaxyproject.org/byhand/location/tool_data_table_conf.xml,/cvmfs/data.galaxyproject.org/managed/location/tool_data_table_conf.xml"
+    tool_data_table_config_path:
+    - "{{ galaxy_config_dir }}/local_tool_data_table_conf.xml"
+    - "{{ galaxy_mutable_config_dir }}/shed_tool_data_table_conf.xml"
+    - "/cvmfs/data.galaxyproject.org/byhand/location/tool_data_table_conf.xml"
+    - "/cvmfs/data.galaxyproject.org/managed/location/tool_data_table_conf.xml"
+    - "/cvmfs/idc.galaxyproject.org/config/tool_data_table_conf.xml"
     tool_filters: ga_filters:hide_test_tools, aagi_filters:restrict_aagi_tools
     tool_label_filters: global_host_filters:per_host_tool_labels
     tool_section_filters: global_host_filters:per_host_tool_sections
@@ -410,6 +415,7 @@ slurm_singularity_volumes_list:
   - "/mnt/test_mount:ro"
   - "{{ galaxy_data_path }}/custom-indices:ro"
   - "/cvmfs/data.galaxyproject.org:ro"
+  - "/cvmfs/idc.galaxyproject.org:ro"
   - "/mnt/galaxy/local_tools:ro"
   - "/tmp:rw"
 
@@ -417,6 +423,7 @@ pulsar_singularity_volumes_list:
   - "$job_directory:rw"
   - "$tool_directory:ro"
   - "/cvmfs/data.galaxyproject.org:ro"
+  - "/cvmfs/idc.galaxyproject.org:ro"
   - "/tmp:rw"
 
 slurm_docker_volumes_list: "{{ slurm_singularity_volumes_list }}"
