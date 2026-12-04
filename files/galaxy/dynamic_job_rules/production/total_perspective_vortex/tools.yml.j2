@@ -11,8 +11,15 @@ tools:
       cores: 2
       mem: 7.6
   testtoolshed.g2.bx.psu.edu/repos/jchung/generate_count_matrix/generate_count_matrix/.*:
+    context:
+      resolver: singularity
     cores: 2
     mem: 7.6
+    params:
+      container_override:
+      - type: singularity
+        shell: /bin/bash  # galaxy defaults to /bin/sh when singularity is enabled
+        identifier: /cvmfs/singularity.galaxyproject.org/all/python:3.7
   testtoolshed.g2.bx.psu.edu/repos/simon-gladman/phyloseq_filter/biom_filter/.*:
     cores: 16
     mem: 62
