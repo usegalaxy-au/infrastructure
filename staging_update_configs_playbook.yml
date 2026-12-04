@@ -9,7 +9,7 @@
       - host_vars/staging.gvl.org.au.yml
       - secret_group_vars/ssh_keys
   handlers:
-    - include: handlers/galaxy_handlers.yml
+    - import_tasks: handlers/galaxy_handlers.yml
   pre_tasks:
     - name: copy job_conf file
       template:
