@@ -1,4 +1,4 @@
-- name: Check that CVMFS data path can be reached
+- name: Check that CVMFS data and idc paths can be reached
   hosts: "{{ target_hosts }}"
   become: true
   tasks:
@@ -6,6 +6,10 @@
     stat:
       path: /cvmfs/data.galaxyproject.org
     register: cvmfs_data
+  - name: Stat /cvmfs/idc.galaxyproject.org
+    stat:
+      path: /cvmfs/idc.galaxyproject.org
+    register: cvmfs_idc
   - name: Assert it exists
     assert:
-      that: cvmfs_data.stat.exists
+      that: cvmfs_data.stat.exists and cvmfs_idc.stat.exists
