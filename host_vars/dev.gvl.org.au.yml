@@ -403,28 +403,28 @@ docker_daemon_options:
 
 # Singularity and docker volumes
 slurm_singularity_volumes_list:
-  - "$job_directory:rw"
-  - "$galaxy_root:ro"
-  - "$tool_directory:ro"
+  - $job_directory:rw
+  - $galaxy_root:ro
+  - $tool_directory:ro
   - "{{ galaxy_data_path }}:ro"
   - "{{ galaxy_data_path }}/data-1:ro"
   - "{{ galaxy_data_path }}/data-2:ro"
   - "{{ galaxy_data_path }}/data-3:ro"
   - "{{ galaxy_data_path }}/object_store_cache:ro"  # for user defined storage
   - "{{ galaxy_data_path }}/data-scratch:ro"
-  - "/mnt/test_mount:ro"
+  - /mnt/test_mount:ro
   - "{{ galaxy_data_path }}/custom-indices:ro"
-  - "/cvmfs/data.galaxyproject.org:ro"
-  - "/cvmfs/idc.galaxyproject.org:ro"
-  - "/mnt/galaxy/local_tools:ro"
-  - "/tmp:rw"
+  - /cvmfs/data.galaxyproject.org:ro
+  - /cvmfs/idc.galaxyproject.org:ro
+  - /mnt/galaxy/local_tools:ro
+  - /tmp:rw
 
 pulsar_singularity_volumes_list:
-  - "$job_directory:rw"
-  - "$tool_directory:ro"
-  - "/cvmfs/data.galaxyproject.org:ro"
-  - "/cvmfs/idc.galaxyproject.org:ro"
-  - "/tmp:rw"
+  - $job_directory:rw
+  - $tool_directory:ro
+  - /cvmfs/data.galaxyproject.org:ro
+  - /cvmfs/idc.galaxyproject.org:ro
+  - /tmp:rw
 
 slurm_docker_volumes_list: "{{ slurm_singularity_volumes_list }}"
 pulsar_docker_volumes_list: "{{ pulsar_singularity_volumes_list }}"
