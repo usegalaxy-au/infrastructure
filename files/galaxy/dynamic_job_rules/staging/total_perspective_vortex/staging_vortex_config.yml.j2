@@ -57,8 +57,8 @@ users:
             except:
               pass
           enable_singularity
-        params:
-          singularity_enabled: True
+        context:
+          resolver: singularity
   jenkins_bot@usegalaxy.org.au:
     inherits: test_user
     max_cores: test_cores
