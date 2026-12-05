@@ -588,8 +588,8 @@ tools:
       cores: 8
       mem: 30.7
   toolshed.g2.bx.psu.edu/repos/devteam/categorize_elements_satisfying_criteria/categorize_elements_satisfying_criteria/.*:
-    context:
-      resolver: conda_singularity
+    params:
+      singularity_container_id_override: /cvmfs/singularity.galaxyproject.org/all/perl:5.22.2.1
   toolshed.g2.bx.psu.edu/repos/devteam/clustalw/clustalw/.*:
     context:
       max_concurrent_job_count_for_tool_user: 2
@@ -613,8 +613,8 @@ tools:
     context:
       resolver: conda_singularity
   toolshed.g2.bx.psu.edu/repos/devteam/condense_characters/.*:
-    context:
-      resolver: conda_singularity
+    params:
+      singularity_container_id_override: /cvmfs/singularity.galaxyproject.org/all/perl:5.22.2.1
   toolshed.g2.bx.psu.edu/repos/devteam/count_gff_features/count_gff_features/.*:
     context:
       resolver: conda_singularity
@@ -977,8 +977,8 @@ tools:
     cores: 2
     mem: 7.6
   toolshed.g2.bx.psu.edu/repos/devteam/snpfreq/hgv_snpFreq/1.0.1:
-    context:
-      resolver: conda_singularity
+    params:
+      singularity_container_id_override: /cvmfs/singularity.galaxyproject.org/all/perl:5.22.2.1
   toolshed.g2.bx.psu.edu/repos/devteam/subtract/gops_subtract_1/1.0.0:
     context:
       resolver: conda_singularity
@@ -3700,13 +3700,9 @@ tools:
     cores: 6
     mem: 23.0
   toolshed.g2.bx.psu.edu/repos/iuc/verkko/verkko/.*:
-    context:
-      resolver: conda_singularity
     cores: 16
     mem: 200
     scheduling:
-      require:
-      - verkko_venv
       accept:
       - pulsar
       - training-exempt
