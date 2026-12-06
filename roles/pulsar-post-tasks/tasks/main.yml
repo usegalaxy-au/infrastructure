@@ -7,3 +7,23 @@
     state: restarted
 - name: Run exportfs -ra if exportfs is available
   shell: 'if command -v exportfs >/dev/null 2>&1; then exportfs -ra; fi'
+
+# Galaxy sets metadata on this Pulsar (remote_metadata) with the checkout at pulsar_galaxy_home,
+# which must match the Galaxy that sends the jobs. Pulsar finds it through GALAXY_HOME and
+# GALAXY_VIRTUAL_ENV in pulsar_systemd_environment.
+- name: Set up Galaxy for setting metadata on this Pulsar
+  when: pulsar_galaxy_home is defined
+  become: true
+  become_user: "{{ pulsar_user.name }}"
+  block:
+    - name: Check out Galaxy
+      git:
+        repo: "{{ pulsar_galaxy_repo | d('https://github.com/usegalaxy-au/galaxy.git') }}"
+        dest: "{{ pulsar_galaxy_home }}"
+        version: "{{ pulsar_galaxy_commit_id }}"
+        depth: 1
+    - name: Install Galaxy's Python dependencies
+      pip:
+        requirements: "{{ pulsar_galaxy_home }}/lib/galaxy/dependencies/pinned-requirements.txt"
+        virtualenv: "{{ pulsar_galaxy_home }}/.venv"
+        virtualenv_command: "{{ pulsar_galaxy_virtualenv_command | d('/usr/bin/python3.11 -m venv') }}"

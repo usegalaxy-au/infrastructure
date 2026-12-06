@@ -81,6 +81,27 @@ backends:
     size: 20
     cache_updated_data: true
 {% endif %}
+{% if dev_object_store_staging_test_backend_enabled|d(False) %}
+# Pulsar object store staging trial. boto3, unlike swift, issues direct upload targets.
+- id: object_staging_test
+  name: Object store staging test
+  type: boto3
+  weight: 0
+  store_by: uuid
+  enable_direct_download: true
+  enable_direct_upload: true
+  auth:
+    access_key: {{ vault_nectar_melbournegvl_cb_ec2_access_key }}
+    secret_key: {{ vault_nectar_melbournegvl_cb_ec2_secret_key }}
+  bucket:
+    name: usegalaxy-au-object-staging-test
+  connection:
+    endpoint_url: https://swift.rc.nectar.org.au
+  cache:
+    path: {{ galaxy_data_path }}/object_staging_test_cache
+    size: 20
+    cache_updated_data: true
+{% endif %}
 {% if dev_object_store_cloudbridge_test_backend_enabled|d(False) %}
 - id: cloudbridge_test
   type: cloud

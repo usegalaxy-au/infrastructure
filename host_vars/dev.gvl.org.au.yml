@@ -6,6 +6,11 @@ common_logrotate_manage_rsyslog: true
 
 dev_object_store_nectar_test_backend_enabled: true
 dev_object_store_cloudbridge_test_backend_enabled: false
+# Store for the Pulsar object store staging trial (galaxyproject/galaxy#24484): the
+# pulsar_destination_stream and _redirect destinations stage its data without NFS
+dev_object_store_staging_test_backend_enabled: true
+
+galaxy_pulsar_job_metrics: true
 
 # total perspective vortex
 # Use tpv_repo and tpv_commit_id variables if running 'install-tpv' role
@@ -90,9 +95,11 @@ host_galaxy_extra_dirs:
   - "{{ galaxy_data_path }}/object_store_cache"
   - "{{ galaxy_data_path }}/nectar_test_cache"
   - "{{ galaxy_data_path }}/cloudbridge_test_cache"
+  - "{{ galaxy_data_path }}/object_staging_test_cache"
 
 galaxy_repo: https://github.com/usegalaxy-au/galaxy.git
-galaxy_commit_id: release_26.2_au_dev  # galaxy dev branch as of 17/09/2026 + one commit that makes Biocommons Access things work on dev even though username/password are allowed
+galaxy_commit_id: release_26.2_au_dev_object_staging  # release_26.2_au_dev + Pulsar object store staging (galaxyproject/galaxy#24484, #25245, #25246)
+# galaxy_commit_id: release_26.2_au_dev  # galaxy dev branch as of 17/09/2026 + one commit that makes Biocommons Access things work on dev even though username/password are allowed
 # galaxy_commit_id: release_26.1_au_dev  # dev is still initially forked for release_26.1 to include two Marius M PRs and the commit that switches of fixed delegated auth check
 
 galaxy_virtualenv_command: "/usr/bin/python3.11 -m venv"
@@ -362,6 +369,12 @@ job_conf_limits:
       tags:
         - registered_user_concurrent_jobs_20
     pulsar_destination:
+      tags:
+        - registered_user_concurrent_jobs_20
+    pulsar_destination_stream:
+      tags:
+        - registered_user_concurrent_jobs_20
+    pulsar_destination_redirect:
       tags:
         - registered_user_concurrent_jobs_20
     pulsar-nci-test:

@@ -17,6 +17,17 @@ pulsar_rabbit_vhost: "/pulsar/galaxy_au"
 
 pulsar_conda_exec: "conda"  # conda uses mamba as resolver in later versions
 
+# Pulsar object store staging trial (galaxyproject/galaxy#24484): Pulsar that uploads outputs to
+# the targets Galaxy issues (galaxyproject/pulsar#572), and a Galaxy checkout that the
+# pulsar_destination_stream and _redirect destinations set metadata with
+pulsar_package_name: git+https://github.com/nuwang/pulsar
+pulsar_package_version: 44cff07319a16f7b6e022e9e1a3b0bad94213b42
+pulsar_galaxy_home: /mnt/pulsar/galaxy
+pulsar_galaxy_commit_id: release_26.2_au_dev_object_staging
+pulsar_systemd_environment:
+  - "GALAXY_HOME={{ pulsar_galaxy_home }}"
+  - "GALAXY_VIRTUAL_ENV={{ pulsar_galaxy_home }}/.venv"
+
 extra_keys:
   - id: ubuntu_maintenance_key
     type: public

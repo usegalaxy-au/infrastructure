@@ -154,6 +154,32 @@ destinations:
         - dev-pulsar
       require:
         - pulsar
+  # Pulsar object store staging trial on dev-pulsar (galaxyproject/galaxy#24484): inputs come
+  # straight from the object store, and outputs go back to it without store credentials.
+  # Galaxy sets metadata on dev-pulsar from the checkout at remote_property_galaxy_home
+  # (pulsar_galaxy_home in host_vars/dev-pulsar.gvl.org.au.yml).
+  pulsar_destination_stream:
+    inherits: pulsar_destination
+    tags: {{ job_conf_limits.environments['pulsar_destination_stream'].tags }}
+    params:
+      object_store_staging: stream
+      remote_metadata: 'true'
+      metadata_strategy: extended
+      remote_property_galaxy_home: /mnt/pulsar/galaxy
+    scheduling:
+      require:
+        - object-staging-stream
+  pulsar_destination_redirect:
+    inherits: pulsar_destination
+    tags: {{ job_conf_limits.environments['pulsar_destination_redirect'].tags }}
+    params:
+      object_store_staging: redirect
+      remote_metadata: 'true'
+      metadata_strategy: extended
+      remote_property_galaxy_home: /mnt/pulsar/galaxy
+    scheduling:
+      require:
+        - object-staging-redirect
   pulsar-nci-test:
     inherits: _pulsar_destination
     runner: pulsar_nci_test_runner

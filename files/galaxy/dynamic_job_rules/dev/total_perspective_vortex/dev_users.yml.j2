@@ -125,6 +125,47 @@ users:
           require:
             - pulsar
             - pulsar-nci-test
+  # Pulsar object store staging benchmark: one account per way of staging on dev-pulsar,
+  # all keeping their data in the object_staging_test store.
+  object_staging_baseline@usegalaxy.org.au:
+    inherits: test_user
+    max_cores: 1
+    max_mem: 3.8
+    params:
+      object_store_id: object_staging_test
+    rules:
+      - id: object_staging_baseline_rule
+        if: tool.id.startswith('toolshed') or tool.id.startswith('testtoolshed')
+        scheduling:
+          require:
+            - pulsar
+            - dev-pulsar
+  object_staging_stream@usegalaxy.org.au:
+    inherits: test_user
+    max_cores: 1
+    max_mem: 3.8
+    params:
+      object_store_id: object_staging_test
+    rules:
+      - id: object_staging_stream_rule
+        if: tool.id.startswith('toolshed') or tool.id.startswith('testtoolshed')
+        scheduling:
+          require:
+            - pulsar
+            - object-staging-stream
+  object_staging_redirect@usegalaxy.org.au:
+    inherits: test_user
+    max_cores: 1
+    max_mem: 3.8
+    params:
+      object_store_id: object_staging_test
+    rules:
+      - id: object_staging_redirect_rule
+        if: tool.id.startswith('toolshed') or tool.id.startswith('testtoolshed')
+        scheduling:
+          require:
+            - pulsar
+            - object-staging-redirect
   jenkins_bot@usegalaxy.org.au:
     inherits: test_user
     max_cores: 1
