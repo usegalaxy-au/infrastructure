@@ -125,14 +125,14 @@ users:
           require:
             - pulsar
             - pulsar-nci-test
-  # Pulsar object store staging benchmark: one account per way of staging on dev-pulsar,
-  # all keeping their data in the object_staging_test store.
-  object_staging_baseline@usegalaxy.org.au:
+  # Pulsar object store staging benchmark: one account per store and way of staging on dev-pulsar.
+  # The cloud accounts are the boto3 ones with their data in the other store.
+  object_staging_boto3_baseline@usegalaxy.org.au:
     inherits: test_user
     max_cores: 1
     max_mem: 3.8
     params:
-      object_store_id: object_staging_test
+      object_store_id: object_staging_boto3
     rules:
       - id: object_staging_baseline_rule
         if: tool.id.startswith('toolshed') or tool.id.startswith('testtoolshed')
@@ -140,12 +140,12 @@ users:
           require:
             - pulsar
             - dev-pulsar
-  object_staging_stream@usegalaxy.org.au:
+  object_staging_boto3_stream@usegalaxy.org.au:
     inherits: test_user
     max_cores: 1
     max_mem: 3.8
     params:
-      object_store_id: object_staging_test
+      object_store_id: object_staging_boto3
     rules:
       - id: object_staging_stream_rule
         if: tool.id.startswith('toolshed') or tool.id.startswith('testtoolshed')
@@ -153,12 +153,12 @@ users:
           require:
             - pulsar
             - object-staging-stream
-  object_staging_redirect@usegalaxy.org.au:
+  object_staging_boto3_redirect@usegalaxy.org.au:
     inherits: test_user
     max_cores: 1
     max_mem: 3.8
     params:
-      object_store_id: object_staging_test
+      object_store_id: object_staging_boto3
     rules:
       - id: object_staging_redirect_rule
         if: tool.id.startswith('toolshed') or tool.id.startswith('testtoolshed')
@@ -166,6 +166,18 @@ users:
           require:
             - pulsar
             - object-staging-redirect
+  object_staging_cloud_baseline@usegalaxy.org.au:
+    inherits: object_staging_boto3_baseline@usegalaxy.org.au
+    params:
+      object_store_id: object_staging_cloud
+  object_staging_cloud_stream@usegalaxy.org.au:
+    inherits: object_staging_boto3_stream@usegalaxy.org.au
+    params:
+      object_store_id: object_staging_cloud
+  object_staging_cloud_redirect@usegalaxy.org.au:
+    inherits: object_staging_boto3_redirect@usegalaxy.org.au
+    params:
+      object_store_id: object_staging_cloud
   jenkins_bot@usegalaxy.org.au:
     inherits: test_user
     max_cores: 1

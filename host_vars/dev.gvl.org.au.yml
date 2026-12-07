@@ -6,8 +6,8 @@ common_logrotate_manage_rsyslog: true
 
 dev_object_store_nectar_test_backend_enabled: true
 dev_object_store_cloudbridge_test_backend_enabled: false
-# Store for the Pulsar object store staging trial (galaxyproject/galaxy#24484): the
-# pulsar_destination_stream and _redirect destinations stage its data without NFS
+# Stores for the Pulsar object store staging trial (galaxyproject/galaxy#24484), one boto3 and one
+# cloud: the pulsar_destination_stream and _redirect destinations stage their data without NFS
 dev_object_store_staging_test_backend_enabled: true
 
 galaxy_pulsar_job_metrics: true
@@ -95,7 +95,8 @@ host_galaxy_extra_dirs:
   - "{{ galaxy_data_path }}/object_store_cache"
   - "{{ galaxy_data_path }}/nectar_test_cache"
   - "{{ galaxy_data_path }}/cloudbridge_test_cache"
-  - "{{ galaxy_data_path }}/object_staging_test_cache"
+  - "{{ galaxy_data_path }}/object_staging_boto3_cache"
+  - "{{ galaxy_data_path }}/object_staging_cloud_cache"
 
 galaxy_repo: https://github.com/usegalaxy-au/galaxy.git
 galaxy_commit_id: release_26.2_au_dev_object_staging  # release_26.2_au_dev + Pulsar object store staging (galaxyproject/galaxy#24484, #25245, #25246)
