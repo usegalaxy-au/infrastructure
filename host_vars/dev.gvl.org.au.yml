@@ -248,8 +248,6 @@ host_galaxy_config: # renamed from __galaxy_config
     - "/cvmfs/data.galaxyproject.org/managed/location/tool_data_table_conf.xml"
     - "/cvmfs/idc.galaxyproject.org/config/tool_data_table_conf.xml"
     tool_filters: ga_filters:hide_test_tools, aagi_filters:restrict_aagi_tools
-    tool_label_filters: global_host_filters:per_host_tool_labels
-    tool_section_filters: global_host_filters:per_host_tool_sections
     #TRS - workflowhub
     trs_servers_config_file: "{{ galaxy_config_dir }}/trs_servers_conf.yml"
     # TUS
