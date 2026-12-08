@@ -16,6 +16,13 @@
   become: true
   become_user: "{{ pulsar_user.name }}"
   block:
+    - name: Create the directory for the Galaxy checkout, which the pulsar user can't create in /mnt/pulsar
+      become_user: root
+      file:
+        path: "{{ pulsar_galaxy_home }}"
+        state: directory
+        owner: "{{ pulsar_user.name }}"
+        group: "{{ pulsar_user.name }}"
     - name: Check out Galaxy
       git:
         repo: "{{ pulsar_galaxy_repo | d('https://github.com/usegalaxy-au/galaxy.git') }}"
