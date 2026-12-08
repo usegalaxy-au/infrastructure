@@ -17,6 +17,10 @@ pulsar_rabbit_vhost: "/pulsar/galaxy_au"
 
 pulsar_conda_exec: "conda"  # conda uses mamba as resolver in later versions
 
+# Otherwise ansible-core >= 2.17 runs modules with group_vars/dev.yml's python3.11, which can't import apt's
+# python3-mysqldb (mariadb role), and the pip module creates new venvs with it
+ansible_python_interpreter: /usr/bin/python3
+
 # Pulsar object store staging trial (galaxyproject/galaxy#24484): Pulsar that uploads outputs to
 # the targets Galaxy issues (galaxyproject/pulsar#572), and a Galaxy checkout that the
 # pulsar_destination_stream and _redirect destinations set metadata with
