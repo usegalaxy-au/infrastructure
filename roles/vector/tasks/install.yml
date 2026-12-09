@@ -1,0 +1,26 @@
+---
+# Vector's package signing key since 2026-12-08 (https://vector.dev/deprecations/#package-repository-signing-key),
+# from https://install.datadoghq.com/vector/keys/vector-packages.asc: fingerprint
+# FBC83025C7F26E39DBCCDCD9ED518768DAA61968, expires 2031-10-19
+- name: Install Vector's package signing key
+  ansible.builtin.copy:
+    src: vector-packages.asc
+    dest: /etc/apt/keyrings/vector-packages.asc
+    owner: root
+    group: root
+    mode: "0644"
+
+# Replaces the source setup.vector.dev wrote, which trusts only Datadog's keys from before the change
+- name: Add Vector apt repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/vector.list
+    content: "deb [signed-by=/etc/apt/keyrings/vector-packages.asc] https://apt.vector.dev/ stable vector-0\n"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Install Vector
+  ansible.builtin.apt:
+    name: vector
+    state: present
+    update_cache: true

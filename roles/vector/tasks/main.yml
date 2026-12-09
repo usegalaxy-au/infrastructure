@@ -1,14 +1,6 @@
 ---
-- name: Add Vector apt repository
-  ansible.builtin.shell:
-    cmd: bash -c "$(curl -L https://setup.vector.dev)"
-    creates: /etc/apt/sources.list.d/timber-vector.list
-
 - name: Install Vector
-  ansible.builtin.apt:
-    name: vector
-    state: present
-    update_cache: true
+  ansible.builtin.import_tasks: install.yml
 
 - name: Ensure Vector log directory exists
   ansible.builtin.file:
