@@ -10,6 +10,9 @@
     - secret_group_vars/ssh_keys
     - secret_group_vars/stats_server_vault
   pre_tasks:
+    - name: Attach volume to instance
+      include_role:
+        name: attached-volumes
     - name: Create pulsar deps path
       file:
         path: "{{ pulsar_dependencies_dir }}"
