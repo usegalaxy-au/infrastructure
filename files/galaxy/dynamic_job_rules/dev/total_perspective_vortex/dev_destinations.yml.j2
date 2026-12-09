@@ -180,6 +180,16 @@ destinations:
     scheduling:
       require:
         - object-staging-redirect
+  # The benchmark's NFS arm: jobs on dev-w1 that read and write the store on dev-nfs in place. dev-w1
+  # only, and as many at once as dev-pulsar runs (the object_staging_nfs_slots limit).
+  slurm_object_staging_nfs:
+    inherits: slurm
+    tags: {{ job_conf_limits.environments['slurm_object_staging_nfs'].tags }}
+    params:
+      nativeSpecification: "--nodes=1 --ntasks={cores} --ntasks-per-node={cores} --mem={round(mem*1024)} --partition={partition} --nodelist=dev-w1"
+    scheduling:
+      require:
+        - object-staging-nfs
   pulsar-nci-test:
     inherits: _pulsar_destination
     runner: pulsar_nci_test_runner

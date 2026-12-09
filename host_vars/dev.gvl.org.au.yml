@@ -7,7 +7,8 @@ common_logrotate_manage_rsyslog: true
 dev_object_store_nectar_test_backend_enabled: true
 dev_object_store_cloudbridge_test_backend_enabled: false
 # Stores for the Pulsar object store staging trial (galaxyproject/galaxy#24484), one boto3 and one
-# cloud: the pulsar_destination_stream and _redirect destinations stage their data without NFS
+# cloud: the pulsar_destination_stream and _redirect destinations stage their data without NFS. Also
+# object_staging_nfs, a disk store on dev-nfs for the same jobs run on dev-w1 without staging.
 dev_object_store_staging_test_backend_enabled: true
 
 galaxy_pulsar_job_metrics: true
@@ -378,6 +379,9 @@ job_conf_limits:
     pulsar_destination_redirect:
       tags:
         - registered_user_concurrent_jobs_20
+    slurm_object_staging_nfs:
+      tags:
+        - object_staging_nfs_slots
     pulsar-nci-test:
       tags:
         - registered_user_concurrent_jobs_10
@@ -405,6 +409,11 @@ job_conf_limits:
   - type: destination_user_concurrent_jobs
     tag: registered_user_concurrent_jobs_10
     value: 10
+  # The benchmark's NFS arm runs as many jobs at once as dev-pulsar's Slurm has CPUs (2), so both
+  # arms compute alike; raise it with dev-pulsar's CPUs.
+  - type: destination_user_concurrent_jobs
+    tag: object_staging_nfs_slots
+    value: 2
 
 
 # Docker

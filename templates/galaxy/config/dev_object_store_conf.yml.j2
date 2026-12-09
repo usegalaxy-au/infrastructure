@@ -122,6 +122,20 @@ backends:
     path: {{ galaxy_data_path }}/object_staging_cloud_cache
     size: 20
     cache_updated_data: true
+# The benchmark's NFS arm: a disk store on dev-nfs, read and written in place by jobs on dev-w1,
+# as dev_objects_3's jobs are.
+- id: object_staging_nfs
+  name: Object store staging test (disk on NFS)
+  device: dev_volume
+  type: disk
+  weight: 0
+  store_by: uuid
+  files_dir: {{ galaxy_data_path }}/object_staging_nfs
+  extra_dirs:
+  - type: temp
+    path: {{ galaxy_data_path }}/tmp/scratch
+  - type: job_work
+    path: {{ galaxy_data_path }}/tmp/job_working_directory
 {% endif %}
 {% if dev_object_store_cloudbridge_test_backend_enabled|d(False) %}
 - id: cloudbridge_test

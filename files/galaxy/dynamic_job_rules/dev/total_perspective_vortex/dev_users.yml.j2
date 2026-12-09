@@ -178,6 +178,19 @@ users:
     inherits: object_staging_boto3_redirect@usegalaxy.org.au
     params:
       object_store_id: object_staging_cloud
+  # The NFS arm: the same jobs on dev's own Slurm cluster, with their data on NFS and no staging.
+  object_staging_nfs_slurm@usegalaxy.org.au:
+    inherits: test_user
+    max_cores: 1
+    max_mem: 3.8
+    params:
+      object_store_id: object_staging_nfs
+    rules:
+      - id: object_staging_nfs_rule
+        if: tool.id.startswith('toolshed') or tool.id.startswith('testtoolshed')
+        scheduling:
+          require:
+            - object-staging-nfs
   jenkins_bot@usegalaxy.org.au:
     inherits: test_user
     max_cores: 1
