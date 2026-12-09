@@ -1,0 +1,73 @@
+- hosts: new_staging
+  become: true
+  vars_files:
+    - group_vars/all.yml
+    - group_vars/new_staging.yml # machine_users overridden in this file
+    - group_vars/galaxyservers.yml
+    - host_vars/new_staging.gvl.org.au.yml
+    - secret_group_vars/stats_server_vault
+    - secret_group_vars/new_staging
+  pre_tasks:
+    - name: Attach volume to instance
+      include_role:
+        name: attached-volumes
+    - name: Run common role first to create galaxy user
+      include_role:
+        name: common
+    - name: create dir for gravity configuration
+      file:
+        state: directory
+        path: /opt/galaxy
+        owner: root
+        group: galaxy
+        mode: 0775
+    - name: create dir for galaxy's singularity cache
+      file:
+        state: directory
+        path: "{{ item }}"
+        owner: galaxy
+        group: galaxy
+        mode: 0700
+      with_items:
+        - "{{ galaxy_user_singularity_cachedir }}"
+        - "{{ galaxy_user_singularity_tmpdir }}"
+    - name: Ensure object store paths exist
+      file:
+        state: directory
+        path: "{{ item }}"
+        owner: galaxy
+        group: galaxy
+      with_items:
+        - /mnt/galaxy/data
+  roles:
+  #   - geerlingguy.nfs
+  #   - galaxyproject.repos
+  #   - geerlingguy.pip
+  #   - galaxyproject.cvmfs  # this has to run before galaxy. why don't we always?
+  #   - role: galaxyproject.galaxy
+  #     tags: galaxy,webhooks
+  #   - role: galaxyproject.miniconda
+  #     become: true
+  #     become_user: galaxy
+  #   - role: webhooks
+  #     tags: webhooks
+  #   - role: usegalaxy_eu.galaxy_subdomains
+  #     tags: galaxy_subdomains
+  #   - name: nginx-upload-module
+  #     tags: nginx
+  #   - name: galaxyproject.nginx
+  #     tags: nginx
+  #   - galaxyproject.tusd
+  #   - geerlingguy.nfs
+  #   - galaxyproject.slurm
+  #   - galaxyproject.gxadmin
+  #   - galaxy-pg-cleanup
+  #   - geerlingguy.docker
+  #   - usegalaxy_eu.apptainer
+  #   - dj-wasabi.telegraf
+  #   - role: acl-on-startup
+  #     tags: setfacl
+  # post_tasks:
+  #   - name: Install slurm-drmaa
+  #     package:
+  #       name: slurm-drmaa1
