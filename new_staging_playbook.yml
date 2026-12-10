@@ -8,12 +8,12 @@
     - secret_group_vars/stats_server_vault
     - secret_group_vars/new_staging
   pre_tasks:
-    - name: Attach volume to instance
-      include_role:
-        name: attached-volumes
-    - name: Run common role first to create galaxy user
-      include_role:
-        name: common
+    # - name: Attach volume to instance
+    #   include_role:
+    #     name: attached-volumes
+    # - name: Run common role first to create galaxy user
+    #   include_role:
+    #     name: common
     - name: create dir for gravity configuration
       file:
         state: directory
@@ -39,26 +39,34 @@
         group: galaxy
       with_items:
         - /mnt/galaxy/data
+    - name: Add slurm-drmaa PPA (Ubuntu)  # replacement for galaxyproject.repos role
+      ansible.builtin.command:
+        cmd: add-apt-repository -y ppa:natefoo/slurm-drmaa
+        creates: "/etc/apt/sources.list.d/ppa_natefoo_slurm_drmaa_{{ ansible_distribution_release }}.list"
   roles:
-  #   - geerlingguy.nfs
-  #   - galaxyproject.repos
+  #   - galaxyproject.postgresql
+  #   - move-postgresql-data-directory
+  #   # - role: galaxyproject.postgresql_objects
+  #   #   become: true
+  #   #   become_user: postgres
+  #   #- galaxyproject.repos
   #   - geerlingguy.pip
   #   - galaxyproject.cvmfs  # this has to run before galaxy. why don't we always?
-  #   - role: galaxyproject.galaxy
-  #     tags: galaxy,webhooks
-  #   - role: galaxyproject.miniconda
-  #     become: true
-  #     become_user: galaxy
-  #   - role: webhooks
-  #     tags: webhooks
-  #   - role: usegalaxy_eu.galaxy_subdomains
-  #     tags: galaxy_subdomains
-  #   - name: nginx-upload-module
-  #     tags: nginx
+  # #   - role: galaxyproject.galaxy
+  # #     tags: galaxy,webhooks
+  # #   - role: galaxyproject.miniconda
+  # #     become: true
+  # #     become_user: galaxy
+  # #   - role: webhooks
+  # #     tags: webhooks
+  # #   - role: usegalaxy_eu.galaxy_subdomains
+  # #     tags: galaxy_subdomains
+  # #   - name: nginx-upload-module
+  # #     tags: nginx
   #   - name: galaxyproject.nginx
   #     tags: nginx
+    - nginx-upload-module
   #   - galaxyproject.tusd
-  #   - geerlingguy.nfs
   #   - galaxyproject.slurm
   #   - galaxyproject.gxadmin
   #   - galaxy-pg-cleanup

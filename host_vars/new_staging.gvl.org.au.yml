@@ -3,6 +3,32 @@
 galaxy_repo: https://github.com/usegalaxy-au/galaxy.git
 galaxy_commit_id: release_26.1_au
 
+nginx_conf_http:
+  # server_tokens: "off"
+  client_max_body_size: 240g
+  gzip_proxied: "any"
+  gzip_static: "on" # The ngx_http_gzip_static_module module allows sending precompressed files with the ".gz" filename extension instead of regular files.
+  gzip_vary: "on"
+  gzip_min_length: 128
+  gzip_comp_level: 6 # Tradeoff of better compression for slightly more CPU time.
+  gzip_types: |
+    text/plain
+    text/css
+    text/xml
+    text/javascript
+    application/javascript
+    application/x-javascript
+    application/json
+    application/xml
+    application/xml+rss
+    application/xhtml+xml
+    application/x-font-ttf
+    application/x-font-opentype
+    image/png
+    image/svg+xml
+    image/x-icon
+
+
 host_galaxy_config: # renamed from __galaxy_config
   gravity: "{{ host_galaxy_config_gravity }}"
 
@@ -18,7 +44,7 @@ host_galaxy_config: # renamed from __galaxy_config
         galaxy.set_job_metadata: galaxy.external
     cleanup_job: onsuccess
     conda_auto_install: true  # false on production (default)
-    database_connection: abc # TODO: add local connection
+    database_connection: "postgresql:///{{ galaxy_db_name }}?host=/var/run/postgresql"
     # default_panel_view_by_host:
     #   proteomics.qaai.gvl.org.au: proteomics
     #   singlecell.qaai.gvl.org.au: singlecell
@@ -38,8 +64,8 @@ host_galaxy_config: # renamed from __galaxy_config
     # job_config_file: "{{ galaxy_config_dir }}/job_conf.yml"
     nginx_upload_job_files_path: "/_job_files"
     nginx_upload_job_files_store: "{{ nginx_upload_job_files_store_dir }}"
-    nginx_upload_path: "/_upload"
-    nginx_upload_store: "{{ nginx_upload_store_dir }}"
+    nginx_upload_path: "/_upload"  # TODO: gradually remove upload store for resolute build, keep job_files store
+    nginx_upload_store: "{{ nginx_upload_store_dir }}"  # TODO: gradually remove upload store for resolute build
     object_store_templates_config_file: "{{ galaxy_config_dir }}/object_store_templates.yml"
     oidc_backends_config_file: "{{ galaxy_config_dir }}/oidc_backends_config.xml"
     oidc_config_file: "{{ galaxy_config_dir }}/oidc_config.xml"
@@ -92,8 +118,8 @@ certbot_dns_provider_propagation_seconds: 60
 
 nginx_ssl_servers:
   - reject-unknown-hosts
-  - galaxy
-  - galaxy-gie-proxy
+  # - galaxy
+  # - galaxy-gie-proxy
 
 #gie proxy hostname
 interactive_tools_server_name: "{{ hostname }}"
@@ -134,6 +160,7 @@ galaxy_file_path: "{{ galaxy_root }}/data"
 nginx_upload_store_base_dir: "{{ galaxy_file_path }}/upload_store"
 nginx_upload_store_dir: "{{ nginx_upload_store_base_dir }}/uploads"
 nginx_upload_job_files_store_dir: "{{ nginx_upload_store_base_dir }}/job_files"
+nginx_upload_module_url: null  # override group_vars to not download this
 
 galaxy_toolbox_filters_dir: /mnt/galaxy/galaxy-app/lib/galaxy/tool_util/toolbox/filters # don't ask me why. It moves.
 
@@ -216,6 +243,7 @@ galaxy_handler_count: 2
 
 # cvmfs
 cvmfs_cache_base: /mnt/var/lib/cvmfs
+cvmfs_apt_distribution: resolute
 
 # vars for setting up .pgpass
 pg_db_password:
@@ -369,3 +397,38 @@ webhook_plugins:
 
 # for BPA file source
 # bpa_data_portal_drs_url_regex: '^drs://aaiquality\.bioplatforms\.com/'
+
+
+# postgres
+postgresql_flavor: pgdg
+postgresql_version: 19
+
+postgresql_conf:
+  # - max_connections: 300
+  # - listen_addresses: "'*'"
+  - data_directory: "'/mnt/postgresql_db'"
+  # - shared_buffers: 16GB
+  # - effective_cache_size: 32GB
+  # - maintenance_work_mem: 3GB
+  # - checkpoint_completion_target: 0.7
+  # - wal_buffers: 16MB
+  # - default_statistics_target: 100
+  # - random_page_cost: 4
+  # - effective_io_concurrency: 2
+  # - work_mem: 54MB
+  # - min_wal_size: 1GB
+  # - max_wal_size: 4GB
+  # - max_worker_processes: 8
+  # - max_parallel_workers_per_gather: 4
+  # - max_parallel_workers: 8
+  # - max_parallel_maintenance_workers: 4
+  # - temp_buffers: 64MB
+  # - log_destination: syslog
+  # - log_statement: none
+  # - logging_collector: off
+  # - log_min_duration_statement: 1000
+  # - wal_level: replica
+  # - max_wal_senders: 5
+  # - wal_keep_size: 2GB
+
+postgresql_pgdata: "/mnt/postgresql_db"
