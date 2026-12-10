@@ -1,0 +1,8 @@
+---
+- name: Support old directory permissions for existing galaxies
+  import_tasks: legacy_user_dir_setup.yml
+  when: ansible_distribution_version is version('24.04', '<')
+
+- name: Set new directory permissions for new galaxies
+  import_tasks: user_dir_setup.yml
+  when: ansible_distribution_version is version('24.04', '>=')
