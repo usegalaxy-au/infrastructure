@@ -2,7 +2,7 @@
 nginx_build_module_dir: /var/ansible
 nginx_module_source_url: https://github.com/fdintino/nginx-upload-module/archive/refs/tags/2.3.0.tar.gz
 
-# download url for precompile module
+# download url for precompiled module
 nginx_upload_module_url: null
 
 # default variables shared with galaxyproject.nginx role

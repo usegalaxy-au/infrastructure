@@ -12,7 +12,7 @@
   when: not stat_result.stat.exists and nginx_upload_module_url is not null
 
 - name: Build upload module if it is not already built
-  when: not stat_result.stat.exists and and nginx_upload_module_url is null
+  when: not stat_result.stat.exists and nginx_upload_module_url is null
   block:
     - name: Register installed nginx version
       shell: echo "$(nginx -v 2>&1 | cut -d '/' -f 2 | cut -d ' ' -f 1)"  # note this must use shell rather than command

@@ -1,0 +1,24 @@
+---
+# Create shared galaxy-upload group for galaxy and www-data users
+# www-data already exists on ubuntu prior to nginx installation
+- name: Create shared Galaxy upload group
+  group:
+    name: galaxy-upload
+    state: present
+
+- name: Add users to shared Galaxy upload group
+  user:
+    name: "{{ item }}"
+    groups: galaxy-upload
+    append: true
+  loop:
+    - galaxy
+    - www-data
+
+- name: Ensure that upload store directory exists
+  file:
+    path: "{{ nginx_upload_job_files_store_dir }}"
+    state: directory
+    mode: '2770'
+    owner: galaxy
+    group: galaxy-upload
