@@ -8,7 +8,7 @@
       - host_vars/dev-db.gvl.org.au.yml
       - secret_group_vars/stats_server_vault
   vars:
-    - db_first_run_conditions: False
+    db_first_run_conditions: False
   pre_tasks:
     - name: Install psycopg2 for python3
       apt:
