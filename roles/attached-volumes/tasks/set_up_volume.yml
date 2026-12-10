@@ -21,7 +21,7 @@
       number: "{{ attached_volume.partition }}"
       label: "{{ attached_volume.label|d('gpt') }}"
       state: present
-    when: num_parts == "0"
+    when: num_parts|int == 0
 
   - name: "Update information on attached volume"
     parted:

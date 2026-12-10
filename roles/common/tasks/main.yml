@@ -50,9 +50,9 @@
   become: true
   block:
     - name: Add deadsnakes PPA
-      ansible.builtin.apt_repository:
-        repo: ppa:deadsnakes/ppa
-        state: present
+      ansible.builtin.command:
+        cmd: add-apt-repository -y ppa:deadsnakes/ppa
+        creates: /etc/apt/sources.list.d/deadsnakes-ubuntu-ppa.sources
 
     - name: Install requested Python versions
       ansible.builtin.apt:
