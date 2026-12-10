@@ -18,10 +18,10 @@ collections:
 
 roles:
 - name: galaxyproject.galaxy
-  src: https://github.com/galaxyproject/ansible-galaxy
-  version: 2ce315d8d15e4a58b5d98c302925c638582d8a0a
+  # src: https://github.com/galaxyproject/ansible-galaxy
+  version: 0.12.19
 - name: galaxyproject.nginx
-  version: 0.7.1  # NOTE: version 1.0.0 exists but fails on dev (16/09/2025)
+  version: 1.1.0
 - name: galaxyproject.postgresql
   version: 1.1.8
 - name: galaxyproject.postgresql_objects
@@ -31,14 +31,14 @@ roles:
 - name: geerlingguy.nfs
   version: 2.1.0
 - src: usegalaxy_eu.certbot
-  version: 0.1.11
+  version: 0.1.13
 - src: galaxyproject.slurm
   version: 1.0.5
 - name: galaxyproject.s3fs
   src: https://github.com/usegalaxy-au/ansible-s3fs
   version: main
 - src: galaxyproject.cvmfs
-  version: 0.3.2
+  version: 0.5.2
 - src: galaxyproject.repos
   version: 0.0.3
 - src: galaxyproject.pulsar
@@ -56,9 +56,9 @@ roles:
 - name: galaxyproject.miniconda
   version: 0.3.4
 - name: galaxyproject.tusd
-  version: 0.0.1
+  version: 0.0.2
 - name: usegalaxy_eu.flower
-  version: 1.0.2
+  version: 2.2.0
 - name: usegalaxy_eu.galaxy_subdomains
   src: https://github.com/cat-bro/ansible-galaxy-subdomains
   version: make_a_variable_of_base_css_path
@@ -71,7 +71,7 @@ roles:
   src: https://github.com/usegalaxy-eu/WallE
   version: main
 - name: geerlingguy.redis
-  version: 1.8.0
+  version: 2.0.0
 - name: geerlingguy.java
   version: 2.5.0
 - name: geerlingguy.jenkins
