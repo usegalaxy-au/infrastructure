@@ -5,4 +5,4 @@
     minute: "{{ nginx_upload_store_cleanup_cron_minute }}"
     hour: "{{ nginx_upload_store_cleanup_cron_hour }}"
     job: |
-      sudo find {{ nginx_upload_store_dir }} -maxdepth 1 -type f -mtime +1 -exec rm {} \;; sudo find {{ nginx_upload_job_files_store_dir }} -maxdepth 1 -type f -mtime +1 -exec rm {} \;
+      sudo find {{ nginx_upload_job_files_store_dir }} -maxdepth 1 -type f -mtime +1 -exec rm {} \;
