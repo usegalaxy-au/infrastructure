@@ -19,6 +19,6 @@
   file:
     path: "{{ nginx_upload_job_files_store_dir }}"
     state: directory
-    mode: '2770'
+    mode: '2770'  # 2 is the 'group mod bit': items in this folder inherit the folder's permissions
     owner: galaxy
     group: galaxy-upload
