@@ -1,6 +1,10 @@
 postgresql_flavor: pgdg
 postgresql_version: 14
 
+# Otherwise ansible-core >= 2.17 runs modules with group_vars/dev.yml's python3.11, which can't load apt's
+# python3-psycopg2 (galaxyproject.postgresql_objects)
+ansible_python_interpreter: /usr/bin/python3
+
 dev_galaxy_server_address: "{{ hostvars['dev']['ansible_ssh_host'] }}/32"
 dev_handler_server_address: "{{ hostvars['dev-handlers']['ansible_ssh_host'] }}/32"
 
