@@ -17,6 +17,24 @@ pulsar_rabbit_vhost: "/pulsar/galaxy_au"
 
 pulsar_conda_exec: "conda"  # conda uses mamba as resolver in later versions
 
+# Otherwise ansible-core >= 2.17 runs modules with group_vars/dev.yml's python3.11, which can't import apt's
+# python3-mysqldb (mariadb role), and the pip module creates new venvs with it
+ansible_python_interpreter: /usr/bin/python3
+
+# Pulsar object store staging trial (galaxyproject/galaxy#24484): Pulsar that uploads outputs to
+# the targets Galaxy issues (galaxyproject/pulsar#572), and a Galaxy checkout that the
+# pulsar_destination_stream and _redirect destinations set metadata with
+# A wheel built from 0865bf3 (parallel part uploads), with that commit as its local version label:
+# pip keeps an installed Pulsar of the same version whatever its URL or commit, and 44cff07's was
+# 0.16.5.dev0 too. Galaxy's pin (pulsar-galaxy-lib) is from the same prerelease.
+pulsar_package_name: "pulsar-app @ https://github.com/nuwang/pulsar/releases/download/output-targets-0865bf3/pulsar_app-0.16.5.dev0+0865bf3-py3-none-any.whl#sha256=4b9257789d7da49b678cb98c007e35e45fcd82c06ea7752834a701c37872be96"
+pulsar_package_version: null  # replaces group_vars/pulsarservers.yml's
+pulsar_galaxy_home: /mnt/pulsar/galaxy
+pulsar_galaxy_commit_id: release_26.2_au_dev_object_staging
+pulsar_systemd_environment:
+  - "GALAXY_HOME={{ pulsar_galaxy_home }}"
+  - "GALAXY_VIRTUAL_ENV={{ pulsar_galaxy_home }}/.venv"
+
 extra_keys:
   - id: ubuntu_maintenance_key
     type: public

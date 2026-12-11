@@ -16,6 +16,11 @@
         state: directory
         owner: "{{ pulsar_user.name }}"
         group: "{{ pulsar_user.name }}"
+    # The Pulsar venv runs Python 3.11, and pycurl<=7.45.2 (group_vars/pulsarservers.yml) has no wheels to install
+    - name: Install the Python 3.11 headers pycurl builds against
+      apt:
+        name: python3.11-dev
+        state: present
   roles:
     - common
     - geerlingguy.pip
