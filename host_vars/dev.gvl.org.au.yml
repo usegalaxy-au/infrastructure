@@ -8,7 +8,7 @@ dev_object_store_nectar_test_backend_enabled: true
 dev_object_store_cloudbridge_test_backend_enabled: false
 # Stores for the Pulsar object store staging trial (galaxyproject/galaxy#24484), one boto3 and one
 # cloud: the pulsar_destination_stream and _redirect destinations stage their data without NFS. Also
-# object_staging_nfs, a disk store on dev-nfs for the same jobs run on dev-w1 without staging.
+# object_staging_nfs, a disk store on dev-nfs for the same jobs as baseline Pulsar jobs and on dev-w1.
 dev_object_store_staging_test_backend_enabled: true
 
 galaxy_pulsar_job_metrics: true

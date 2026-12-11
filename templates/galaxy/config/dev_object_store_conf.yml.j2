@@ -122,8 +122,8 @@ backends:
     path: {{ galaxy_data_path }}/object_staging_cloud_cache
     size: 20
     cache_updated_data: true
-# The benchmark's NFS arm: a disk store on dev-nfs, read and written in place by jobs on dev-w1,
-# as dev_objects_3's jobs are.
+# The benchmark's disk arms: a disk store on dev-nfs. Baseline Pulsar jobs stage its data through
+# Galaxy, as production's do; jobs on dev-w1 read and write it in place, as dev_objects_3's do.
 - id: object_staging_nfs
   name: Object store staging test (disk on NFS)
   device: dev_volume

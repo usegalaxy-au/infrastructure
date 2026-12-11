@@ -178,7 +178,13 @@ users:
     inherits: object_staging_boto3_redirect@usegalaxy.org.au
     params:
       object_store_id: object_staging_cloud
-  # The NFS arm: the same jobs on dev's own Slurm cluster, with their data on NFS and no staging.
+  # The disk arms, with their data on NFS. Baseline: the baseline Pulsar jobs, with their data in the
+  # disk store, as production's Pulsar jobs have theirs.
+  object_staging_nfs_baseline@usegalaxy.org.au:
+    inherits: object_staging_boto3_baseline@usegalaxy.org.au
+    params:
+      object_store_id: object_staging_nfs
+  # Slurm: the same jobs on dev's own Slurm cluster, reading and writing their data in place.
   object_staging_nfs_slurm@usegalaxy.org.au:
     inherits: test_user
     max_cores: 1
