@@ -36,6 +36,7 @@ upload_store_volume_dir: /pvol2
 nginx_upload_job_files_store_dir: "{{ nginx_upload_store_base_dir }}/handlers_job_files"
 nginx_ssl_servers:
   - galaxy-handlers
+nginx_proxy_object_store_staging: true  # Pulsar object store staging pilot on pulsar-mel3 (templates/nginx/galaxy-handlers.j2)
 
 host_galaxy_config_gravity:
   process_manager: systemd

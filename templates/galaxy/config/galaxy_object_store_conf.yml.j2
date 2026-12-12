@@ -220,6 +220,35 @@ backends:
   files_dir: {{ qld_file_mounts_path }}/files2/data21
 {% endif %}
 
+{% if galaxy_object_staging_pilot_enabled|d(False) %}
+# Pulsar object store staging pilot (galaxyproject/galaxy#24484): pulsar-mel3's jobs write their outputs here
+# (object_store_id on the pulsar-mel3 destination) and fetch them back as inputs, through signed URLs, without
+# passing them through Galaxy or NFS. Weight 0: no other job writes here unless it is sent here.
+- id: nectar_swift_01
+  name: Nectar object storage (Swift)
+  type: cloud
+  provider: openstack
+  weight: 0
+  store_by: uuid
+  enable_direct_download: true
+  enable_direct_upload: true
+  auth:
+    project_name: {{ galaxy_object_staging_project_name }}
+    auth_url: https://identity.rc.nectar.org.au/v3/
+    region: Melbourne
+    application_credential_id: {{ vault_galaxy_object_staging_application_credential_id }}
+    application_credential_secret: {{ vault_galaxy_object_staging_application_credential_secret }}
+  bucket:
+    name: {{ galaxy_object_staging_bucket }}
+  cache:
+    path: /mnt/user-data-volD/nectar_swift_01_cache
+    size: 100
+    cache_updated_data: true
+  extra_dirs:
+    - type: job_work
+      path: /mnt/scratch/job_working_directory
+{% endif %}
+
 {% if test_object_store_paths_enabled|d(False) %}
 - id: minio_test
   weight: 0

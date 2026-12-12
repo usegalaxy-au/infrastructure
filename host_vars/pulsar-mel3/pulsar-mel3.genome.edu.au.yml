@@ -46,6 +46,18 @@ pulsar_queue_url: "galaxy-queue.usegalaxy.org.au"
 pulsar_rabbit_username: "galaxy_mel3"
 pulsar_rabbit_vhost: "/pulsar/galaxy_mel3"
 
+# Pulsar object store staging pilot (galaxyproject/galaxy#24484): a Pulsar that uploads outputs to the targets
+# Galaxy issues (galaxyproject/pulsar#572), and a Galaxy checkout that the pulsar-mel3 destination sets metadata
+# with, on /mnt/pulsar so the workers see it (roles/pulsar-post-tasks).
+# A wheel of #572 at 0865bf3, until a Pulsar release has it. 0865bf3 contains group_vars/pulsarservers.yml's eb5662f.
+pulsar_package_name: "pulsar-app @ https://github.com/nuwang/pulsar/releases/download/output-targets-0865bf3/pulsar_app-0.16.5.dev0+0865bf3-py3-none-any.whl#sha256=4b9257789d7da49b678cb98c007e35e45fcd82c06ea7752834a701c37872be96"
+pulsar_package_version: null  # replaces group_vars/pulsarservers.yml's
+pulsar_galaxy_home: /mnt/pulsar/galaxy
+pulsar_galaxy_commit_id: release_26.1_au_object_staging  # must be galaxy_commit_id in host_vars/galaxy.usegalaxy.org.au.yml
+pulsar_systemd_environment:
+  - "GALAXY_HOME={{ pulsar_galaxy_home }}"
+  - "GALAXY_VIRTUAL_ENV={{ pulsar_galaxy_home }}/.venv"
+
 # docker
 docker_daemon_options:
   data-root: /mnt/docker-data
