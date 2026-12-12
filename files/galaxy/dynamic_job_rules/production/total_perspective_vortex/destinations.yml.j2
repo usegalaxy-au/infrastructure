@@ -182,6 +182,16 @@ destinations:
     context:
       destination_total_cores: 144
       destination_total_mem: 553
+    # Object store staging pilot (galaxyproject/galaxy#24484): outputs go to the nectar_swift_01 store, and the
+    # job fetches inputs and uploads outputs through signed URLs: straight to and from the store, or through
+    # galaxy-handlers' nginx for inputs on disk. Metadata is set on pulsar-mel3 with the Galaxy checkout at
+    # remote_property_galaxy_home (pulsar_galaxy_home in host_vars/pulsar-mel3/pulsar-mel3.genome.edu.au.yml).
+    params:
+      object_store_staging: redirect
+      object_store_id: nectar_swift_01
+      remote_metadata: 'true'
+      metadata_strategy: extended
+      remote_property_galaxy_home: /mnt/pulsar/galaxy
     tags: {{ job_conf_limits.environments['pulsar-mel3'].tags }}
     scheduling:
       accept:

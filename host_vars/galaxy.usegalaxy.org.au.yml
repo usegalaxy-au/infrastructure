@@ -36,7 +36,17 @@ interactive_tools_server_name: "usegalaxy.org.au"
 
 # Using release_25.1_au_dev branch of AU's fork of the galaxy codebase for AAI compatibility
 galaxy_repo: https://github.com/usegalaxy-au/galaxy.git
-galaxy_commit_id: release_26.1_au
+# PLACEHOLDER, no such branch yet: release_26.1_au + Pulsar object store staging (galaxyproject/galaxy#24484, #25245,
+# #25246) + cloudbridge>=4.6.1. pulsar-mel3 sets metadata with this same commit (pulsar_galaxy_commit_id).
+galaxy_commit_id: release_26.1_au_object_staging
+# galaxy_commit_id: release_26.1_au
+
+# Pulsar object store staging pilot on pulsar-mel3: the nectar_swift_01 store
+# (templates/galaxy/config/galaxy_object_store_conf.yml.j2). Its application credential goes in group_vars/VAULT as
+# vault_galaxy_object_staging_application_credential_id and _secret.
+galaxy_object_staging_pilot_enabled: true
+galaxy_object_staging_bucket: usegalaxy-au-object-staging-tmp-20261212  # TEMPORARY: name the production bucket
+galaxy_object_staging_project_name: TODO-nectar-project  # PLACEHOLDER: the Nectar project that owns the bucket
 
 galaxy_virtualenv_command: "/usr/bin/python3.11 -m venv"
 
