@@ -87,6 +87,25 @@ server {
 	    proxy_read_timeout 14400;
     }
 
+{% if nginx_proxy_object_store_staging | d(false) %}
+    # Pulsar object store staging (galaxyproject/galaxy#24484): the signed URLs Pulsar fetches a job's
+    # inputs from, gets its output upload targets from, and uploads outputs through
+    location ~ ^/api/jobs/[^/]+/staging/(inputs|outputs)/ {
+        access_log /var/log/nginx/job-files.log job_files;
+        proxy_request_buffering off;  # pass uploaded outputs on as they arrive, not after spooling them to disk
+
+        proxy_pass         http://galaxy;
+        proxy_redirect     off;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_set_header   X-Forwarded-Host  $host;
+        proxy_set_header   X-URL-Scheme      "";
+        proxy_read_timeout 14400;
+    }
+
+{% endif %}
     # error docs
     error_page  502         /error/502/index.shtml;
     error_page  413         /error/413/index.html;
