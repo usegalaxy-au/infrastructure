@@ -2306,7 +2306,7 @@ tools:
     mem: 15.6
   toolshed.g2.bx.psu.edu/repos/iuc/kraken2/kraken2/.*:  # Using memory calculation from tpv-shared-db
     context:
-      max_concurrent_job_count_for_tool_user: 3
+      max_concurrent_job_count_for_tool_user: 2
     cores: 1  # reduced from 16 in an attempt to stop jobs stalling while loading data (27/3/26 CB)
     scheduling:
       prefer:
@@ -3281,7 +3281,7 @@ tools:
     mem: 11.5
   toolshed.g2.bx.psu.edu/repos/iuc/spades_biosyntheticspades/spades_biosyntheticspades/.*:
     context:
-      max_concurrent_job_count_for_tool_user: 3
+      max_concurrent_job_count_for_tool_user: 2
     cores: 20
     mem: 500
     params:
@@ -3326,7 +3326,7 @@ tools:
       fail: Too much data, please don't use Spades for this
   toolshed.g2.bx.psu.edu/repos/iuc/spades_metaplasmidspades/spades_metaplasmidspades/.*:
     context:
-      max_concurrent_job_count_for_tool_user: 3
+      max_concurrent_job_count_for_tool_user: 2
     cores: 20
     mem: 500
     params:
@@ -3370,7 +3370,7 @@ tools:
       fail: Too much data, please don't use Spades for this
   toolshed.g2.bx.psu.edu/repos/iuc/spades_plasmidspades/spades_plasmidspades/.*:
     context:
-      max_concurrent_job_count_for_tool_user: 3
+      max_concurrent_job_count_for_tool_user: 2
     cores: 20
     mem: 500
     params:
@@ -3393,7 +3393,7 @@ tools:
       fail: Too much data, please don't use Spades for this
   toolshed.g2.bx.psu.edu/repos/iuc/spades_rnaviralspades/spades_rnaviralspades/.*:
     context:
-      max_concurrent_job_count_for_tool_user: 3
+      max_concurrent_job_count_for_tool_user: 2
     cores: 10
     mem: 250
     params:
@@ -3529,12 +3529,10 @@ tools:
       - training-exempt
   toolshed.g2.bx.psu.edu/repos/iuc/transdecoder/transdecoder/.*:
     mem: 15.5  # TODO: this is 8 in shared-db, update this (17/08/26)
-  toolshed.g2.bx.psu.edu/repos/iuc/trinity.*:
-    context:
-      max_concurrent_job_count_for_tool_user: 2
   toolshed.g2.bx.psu.edu/repos/iuc/trinity/trinity/.*:
     context:
       input_size_limit: 30
+      max_concurrent_job_count_for_tool_user: 1
     cores: 60
     mem: 961
     params:
@@ -3783,7 +3781,7 @@ tools:
     mem: 8
   toolshed.g2.bx.psu.edu/repos/nml/metaspades/metaspades/.*:
     context:
-      max_concurrent_job_count_for_tool_user: 3
+      max_concurrent_job_count_for_tool_user: 2
     cores: 16
     mem: 62
     params:
@@ -3818,7 +3816,7 @@ tools:
     mem: 8
   toolshed.g2.bx.psu.edu/repos/nml/spades/spades/.*:
     context:
-      max_concurrent_job_count_for_tool_user: 4
+      max_concurrent_job_count_for_tool_user: 2
     cores: 20
     mem: 500
     params:
