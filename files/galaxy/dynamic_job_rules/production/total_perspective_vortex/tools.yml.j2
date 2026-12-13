@@ -2080,8 +2080,9 @@ tools:
     cores: 32
     mem: 122.8
     scheduling:
-      prefer:
+      accept:
       - pulsar
+      - pulsar-quick
     rules:
     - id: gtdbtk_reference_data_scheduling_rule
       if: |
