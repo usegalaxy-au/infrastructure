@@ -1,0 +1,690 @@
+name: eDNA Metabarcoding
+id: edna
+type: activity
+items:
+- id: general_section
+  text: General Tools
+  type: label
+- sections:
+  - getext
+  - send
+  - collection_operations
+  - plots
+  - textutil
+  - filter
+  - group
+
+- id: edna_data_import_qc
+  type: label
+  text: Data Import & QC
+
+- type: section
+  id: edna_data_import_qc
+  name: Read QC
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc
+
+- type: section
+  id: edna_data_import_seqkit
+  name: SeqKit
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqkit_fx2tab/seqkit_fx2tab
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqkit_head/seqkit_head
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqkit_locate/seqkit_locate
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqkit_sort/seqkit_sort
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqkit_stats/seqkit_stats
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqkit_translate/seqkit_translate
+
+- type: section
+  id: edna_long_read_qc_nanopack
+  name: Long read QC
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/leomrtns/nanofilt/nanofilt
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/nanoplot/nanoplot
+
+- id: edna_preprocessing
+  type: label
+  text: Preprocessing
+
+- type: section
+  id: edna_preprocessing_trimming_adapter_removal
+  name: Trimming & adapter removal
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/bbtools_bbduk/bbtools_bbduk
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/lparsons/cutadapt/cutadapt
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/fastp/fastp
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic
+
+- type: section
+  id: edna_preprocessing_seqtk
+  name: Seqtk
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_comp
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_cutN
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_dropse
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_fqchk
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_hety
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_listhet
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_mergefa
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_mergepe
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_mutfa
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_randbase
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_sample
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_seq
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_subseq
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_telo
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/seqtk/seqtk_trimfq
+
+- type: section
+  id: edna_preprocessing_long_reads
+  name: Long read filter & trim
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/filtlong/filtlong
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/porechop/porechop
+
+- id: edna_long_read_alignment
+  type: label
+  text: Long Read Alignment
+
+- type: section
+  id: edna_long_read_alignment_mapping
+  name: Mapping
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/minimap2/minimap2
+
+- type: section
+  id: edna_long_read_alignment_medaka
+  name: Medaka
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/medaka_consensus_pipeline/medaka_consensus_pipeline
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/medaka_consensus/medaka_consensus
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/medaka_variant_pipeline/medaka_variant_pipeline
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/medaka_variant/medaka_variant
+
+- id: edna_demultiplexing
+  type: label
+  text: Demultiplexing
+
+- type: section
+  id: edna_demultiplexing_cutadapt
+  name: Cutadapt
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/lparsons/cutadapt/cutadapt
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__cutadapt__demux_paired/qiime2__cutadapt__demux_paired
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__cutadapt__demux_single/qiime2__cutadapt__demux_single
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__cutadapt__trim_paired/qiime2__cutadapt__trim_paired
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__cutadapt__trim_single/qiime2__cutadapt__trim_single
+
+- type: section
+  id: edna_demultiplexing_obitools
+  name: OBITools
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_illumina_pairend/obi_illumina_pairend
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_ngsfilter/obi_ngsfilter
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_annotate/obi_annotate
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_clean/obi_clean
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_convert/obi_convert
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_grep/obi_grep
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_sort/obi_sort
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_stat/obi_stat
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_tab/obi_tab
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/obi_uniq/obi_uniq
+
+- id: edna_read_merging
+  type: label
+  text: Read Merging
+
+- type: section
+  id: edna_read_merging_paired_end_read_merging
+  name: Paired-end read merging
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/pear/iuc_pear
+
+- type: section
+  id: edna_read_merging_vsearch
+  name: VSEARCH
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_vsearch/mothur_chimera_vsearch
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_alignment
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_chimera_detection
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_clustering
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_dereplication
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_masking
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_search
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_shuffling
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_sorting
+
+- id: edna_asv_zotu_generation
+  type: label
+  text: ASV/ZOTU Generation
+
+- type: section
+  id: edna_asv_zotu_generation_dada2
+  name: DADA2
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_assigntaxonomyaddspecies/dada2_assignTaxonomyAddspecies
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_dada/dada2_dada
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_filterandtrim/dada2_filterAndTrim
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_learnerrors/dada2_learnErrors
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_makesequencetable/dada2_makeSequenceTable
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_mergepairs/dada2_mergePairs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotcomplexity/dada2_plotComplexity
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotqualityprofile/dada2_plotQualityProfile
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_removebimeradenovo/dada2_removeBimeraDenovo
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_seqcounts/dada2_seqCounts
+
+- type: section
+  id: edna_asv_zotu_generation_deblur
+  name: Deblur
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__deblur__denoise_16s/qiime2__deblur__denoise_16S
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__deblur__denoise_other/qiime2__deblur__denoise_other
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__deblur__visualize_stats/qiime2__deblur__visualize_stats
+
+- type: section
+  id: edna_asv_zotu_generation_vsearch
+  name: VSEARCH
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_vsearch/mothur_chimera_vsearch
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_alignment
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_chimera_detection
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_clustering
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_dereplication
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_masking
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_search
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_shuffling
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_sorting
+
+- type: section
+  id: edna_asv_zotu_generation_mothur
+  name: Mothur
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_align_check/mothur_align_check
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_align_seqs/mothur_align_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_amova/mothur_amova
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_anosim/mothur_anosim
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_bin_seqs/mothur_bin_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_biom_info/mothur_biom_info
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_bellerophon/mothur_chimera_bellerophon
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_ccode/mothur_chimera_ccode
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_check/mothur_chimera_check
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_perseus/mothur_chimera_perseus
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_pintail/mothur_chimera_pintail
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_slayer/mothur_chimera_slayer
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_uchime/mothur_chimera_uchime
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_vsearch/mothur_chimera_vsearch
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chop_seqs/mothur_chop_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_classify_otu/mothur_classify_otu
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_classify_rf/mothur_classify_rf
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_classify_seqs/mothur_classify_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_classify_tree/mothur_classify_tree
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_clearcut/mothur_clearcut
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_cluster/mothur_cluster
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_cluster_classic/mothur_cluster_classic
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_cluster_fragments/mothur_cluster_fragments
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_cluster_split/mothur_cluster_split
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_collect_shared/mothur_collect_shared
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_collect_single/mothur_collect_single
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_consensus_seqs/mothur_consensus_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_cooccurrence/mothur_cooccurrence
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_corr_axes/mothur_corr_axes
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_count_groups/mothur_count_groups
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_count_seqs/mothur_count_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_create_database/mothur_create_database
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_degap_seqs/mothur_degap_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_deunique_seqs/mothur_deunique_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_deunique_tree/mothur_deunique_tree
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_dist_seqs/mothur_dist_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_dist_shared/mothur_dist_shared
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_fastq_info/mothur_fastq_info
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_filter_seqs/mothur_filter_seqs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_filter_shared/mothur_filter_shared
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_get_communitytype/mothur_get_communitytype
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_get_coremicrobiome/mothur_get_coremicrobiome
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_get_dists/mothur_get_dists
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_get_group/mothur_get_group
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_get_groups/mothur_get_groups
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_get_label/mothur_get_label
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_get_lineage/mothur_get_lineage
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_get_mimarkspackage/mothur_get_mimarkspackage
+
+- id: edna_long_read_assembly
+  type: label
+  text: Long Read Assembly
+
+- type: section
+  id: edna_long_read_assembly_assembly
+  name: Assembly
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/bgruening/canu/canu
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/bgruening/flye/flye
+
+- id: edna_filtering
+  type: label
+  text: Filtering
+
+- type: section
+  id: edna_filtering_vsearch
+  name: VSEARCH
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_vsearch/mothur_chimera_vsearch
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_alignment
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_chimera_detection
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_clustering
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_dereplication
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_masking
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_search
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_shuffling
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_sorting
+
+- id: edna_chimera_removal
+  type: label
+  text: Chimera Removal
+
+- type: section
+  id: edna_chimera_removal_dada2
+  name: DADA2
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_assigntaxonomyaddspecies/dada2_assignTaxonomyAddspecies
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_dada/dada2_dada
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_filterandtrim/dada2_filterAndTrim
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_learnerrors/dada2_learnErrors
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_makesequencetable/dada2_makeSequenceTable
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_mergepairs/dada2_mergePairs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotcomplexity/dada2_plotComplexity
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_plotqualityprofile/dada2_plotQualityProfile
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_removebimeradenovo/dada2_removeBimeraDenovo
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/dada2_seqcounts/dada2_seqCounts
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__dada2__denoise_ccs/qiime2__dada2__denoise_ccs
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__dada2__denoise_paired/qiime2__dada2__denoise_paired
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__dada2__denoise_pyro/qiime2__dada2__denoise_pyro
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__dada2__denoise_single/qiime2__dada2__denoise_single
+
+- type: section
+  id: edna_chimera_removal_uchime
+  name: UCHIME
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_uchime/mothur_chimera_uchime
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__vsearch__uchime_denovo/qiime2__vsearch__uchime_denovo
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__vsearch__uchime_ref/qiime2__vsearch__uchime_ref
+
+- type: section
+  id: edna_chimera_removal_vsearch
+  name: VSEARCH
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_chimera_vsearch/mothur_chimera_vsearch
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_alignment
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_chimera_detection
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_clustering
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_dereplication
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_masking
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_search
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_shuffling
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/vsearch/vsearch_sorting
+
+- id: edna_taxonomy
+  type: label
+  text: Taxonomy
+
+- type: section
+  id: edna_taxonomy_blast
+  name: BLAST+
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/blastxml_to_tabular
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_blastdbcmd_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_blastn_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_blastp_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_blastx_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_convert2blastmask_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_blastdbcmd_info
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_dustmasker_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_makeblastdb
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_makeprofiledb
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_rpsblast_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_rpstblastn_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_segmasker_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_tblastn_wrapper
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/devteam/ncbi_blast_plus/ncbi_tblastx_wrapper
+
+- type: section
+  id: edna_taxonomy_classifiers
+  name: Classifiers
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/megan_sam2rma/megan_sam2rma
+
+- type: section
+  id: edna_taxonomy_reference_database_curation
+  name: Reference database curation
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__rescript__get_bv_brc_genome_features/qiime2__rescript__get_bv_brc_genome_features
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__rescript__get_bv_brc_genomes/qiime2__rescript__get_bv_brc_genomes
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__rescript__get_bv_brc_metadata/qiime2__rescript__get_bv_brc_metadata
+
+- id: edna_long_read_taxonomy
+  type: label
+  text: Long Read Taxonomy
+
+- type: section
+  id: edna_long_read_taxonomy_megan
+  name: MEGAN
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/megan_sam2rma/megan_sam2rma
+
+- id: edna_normalization
+  type: label
+  text: Normalization
+
+- type: section
+  id: edna_normalization_rarefaction
+  name: Rarefaction
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__diversity__alpha_rarefaction/qiime2__diversity__alpha_rarefaction
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__diversity__beta_rarefaction/qiime2__diversity__beta_rarefaction
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_rarefaction_shared/mothur_rarefaction_shared
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_rarefaction_single/mothur_rarefaction_single
+
+- type: section
+  id: edna_normalization_count_normalization
+  name: Count normalization
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/deg_annotate/deg_annotate
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/deseq2/deseq2
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_deseq2/phyloseq_DESeq2
+
+- id: edna_statistical_analysis
+  type: label
+  text: Statistical Analysis
+
+- type: section
+  id: edna_statistical_analysis_differential_abundance
+  name: Differential abundance
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/deg_annotate/deg_annotate
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/deseq2/deseq2
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_lefse/mothur_lefse
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_make_lefse/mothur_make_lefse
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_deseq2/phyloseq_DESeq2
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__composition__ancom/qiime2__composition__ancom
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__composition__ancombc/qiime2__composition__ancombc
+
+- type: section
+  id: edna_statistical_analysis_community_ecology
+  name: Community ecology
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/q2d2/qiime2__diversity__adonis/qiime2__diversity__adonis
+
+- type: section
+  id: edna_statistical_analysis_phyloseq
+  name: Phyloseq
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/phyloseq_from_dada2/phyloseq_from_dada2
+  - type: tool
+    id: interactive_tool_phyloseq
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_abundance_factor/phyloseq_abundance
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_abundance_taxonomy/phyloseq_taxonomy
+  - type: tool
+    id: testtoolshed.g2.bx.psu.edu/repos/simon-gladman/phyloseq_filter/biom_filter
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_deseq2/phyloseq_DESeq2
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_net/phyloseq_net
+  - type: tool
+    id: testtoolshed.g2.bx.psu.edu/repos/simon-gladman/phyloseq_ordination_plot/phyloseq_ordinate
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_richness/phyloseq_richness
+
+- id: edna_visualization
+  type: label
+  text: Visualization
+
+- type: section
+  id: edna_visualization_plots
+  name: Plots
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/ggplot2_histogram/ggplot2_histogram
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/ggplot2_pca/ggplot2_pca
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/ggplot2_point/ggplot2_point
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/ggplot2_violin/ggplot2_violin
+
+- type: section
+  id: edna_visualization_krona
+  name: Krona
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/crs4/taxonomy_krona_chart/taxonomy_krona_chart
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/mothur_taxonomy_to_krona/mothur_taxonomy_to_krona
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/saskia-hiltemann/krona_text/krona-text
+
+- type: section
+  id: edna_visualization_phyloseq
+  name: Phyloseq
+  items:
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/iuc/phyloseq_from_dada2/phyloseq_from_dada2
+  - type: tool
+    id: interactive_tool_phyloseq
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_abundance_factor/phyloseq_abundance
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_abundance_taxonomy/phyloseq_taxonomy
+  - type: tool
+    id: testtoolshed.g2.bx.psu.edu/repos/simon-gladman/phyloseq_filter/biom_filter
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_net/phyloseq_net
+  - type: tool
+    id: testtoolshed.g2.bx.psu.edu/repos/simon-gladman/phyloseq_ordination_plot/phyloseq_ordinate
+  - type: tool
+    id: toolshed.g2.bx.psu.edu/repos/qfabrepo/metadegalaxy_phyloseq_richness/phyloseq_richness
