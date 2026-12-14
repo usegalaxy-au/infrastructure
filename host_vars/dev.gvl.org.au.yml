@@ -142,6 +142,8 @@ host_galaxy_config_files:
     dest: "{{ galaxy_config_dir }}/tool_panel_filters/singlecell.yml"
   - src: "{{ galaxy_config_file_src_dir }}/config/tool_panel_filters/microbiology.yml"
     dest: "{{ galaxy_config_dir }}/tool_panel_filters/microbiology.yml"
+  - src: "{{ galaxy_config_file_src_dir }}/config/tool_panel_filters/edna.yml"
+    dest: "{{ galaxy_config_dir }}/tool_panel_filters/edna.yml"
   - src: "{{ galaxy_config_file_src_dir }}/aai/auth0_authnz.py"
     dest: "{{ galaxy_server_dir }}/lib/galaxy/authnz/auth0_authnz.py"
 
@@ -207,6 +209,7 @@ host_galaxy_config: # renamed from __galaxy_config
       proteomics.dev.gvl.org.au: proteomics
       singlecell.dev.gvl.org.au: singlecell
       microbiology.dev.gvl.org.au: microbiology
+      edna.dev.gvl.org.au: edna
     email_from: <galaxy-no-reply@usegalaxy.org.au>
     enable_beta_containers_interface: true
     enable_mcp_server: true
