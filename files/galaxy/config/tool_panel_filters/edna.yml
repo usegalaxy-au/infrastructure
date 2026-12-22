@@ -19,7 +19,7 @@ items:
   text: Data Import & QC
 
 - type: section
-  id: edna_data_import_qc
+  id: edna_data_import_short_qc
   name: Read QC
   items:
   - type: tool
