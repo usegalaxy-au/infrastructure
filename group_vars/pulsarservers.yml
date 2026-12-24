@@ -31,7 +31,7 @@ pulsar_ssl_pem: /etc/ssl/certs/host.pem
 pulsar_optional_dependencies:
   - pyOpenSSL
   - psutil
-  - pycurl<=7.45.2
+  - pycurl
   - drmaa
   - kombu>=5.2.0
   - sentry-sdk
